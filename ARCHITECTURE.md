@@ -1,38 +1,20 @@
-\# Sacbé — System Architecture
+# Sacbé — System Architecture
 
-
-
-\## Overview
-
-
+## Overview
 
 Sacbé is a proprietary AI-assisted market decision system built around a controlled decision architecture.
 
-
-
 Its central design principle is:
 
-
-
-> \*\*Probabilistic AI may interpret information, but consequential authority remains constrained by structured state and deterministic controls.\*\*
-
-
+> **Probabilistic AI may interpret information, but consequential authority remains constrained by structured state and deterministic controls.**
 
 This document describes Sacbé at a systems-architecture level only.
 
-
-
 The underlying trading methodology and private implementation remain proprietary.
 
+---
 
-
-\---
-
-
-
-\## Architecture at a Glance
-
-
+## Architecture at a Glance
 
 ```text
 
@@ -192,91 +174,59 @@ The underlying trading methodology and private implementation remain proprietary
 
 ```
 
-
-
 This diagram is intentionally abstract.
-
-
 
 It demonstrates the architecture of the decision workflow without representing the proprietary methodology that determines the underlying market decision.
 
+---
 
-
-\---
-
-
-
-\# 1. External Data Layer
-
-
+# 1. External Data Layer
 
 Sacbé begins with external information required by the decision workflow.
 
-
-
 The architecture assumes that externally sourced information may sometimes be:
 
+- incomplete;
 
+- unavailable;
 
-\- incomplete;
+- delayed;
 
-\- unavailable;
+- stale;
 
-\- delayed;
+- inconsistent;
 
-\- stale;
+- malformed;
 
-\- inconsistent;
-
-\- malformed;
-
-\- contradictory.
-
-
+- contradictory.
 
 For that reason, external information is not passed directly into AI reasoning and treated as authoritative.
 
-
-
 It first moves through a controlled data-processing layer.
 
+---
 
-
-\---
-
-
-
-\# 2. Ingestion and Normalization
-
-
+# 2. Ingestion and Normalization
 
 The ingestion layer transforms external information into a consistent internal representation.
 
-
-
 Its responsibilities may include:
 
+- collecting required observations;
 
+- standardizing formats;
 
-\- collecting required observations;
+- normalizing timestamps;
 
-\- standardizing formats;
+- checking basic integrity;
 
-\- normalizing timestamps;
+- detecting missing information;
 
-\- checking basic integrity;
+- identifying stale inputs;
 
-\- detecting missing information;
-
-\- identifying stale inputs;
-
-\- rejecting malformed data.
-
-
+- rejecting malformed data.
 
 Conceptually:
-
-
 
 ```text
 
@@ -308,51 +258,37 @@ Structured representation
 
 ```
 
-
-
 The objective is to prevent downstream reasoning from depending on formatting differences, implicit assumptions, or incomplete context.
-
-
 
 The actual Sacbé input definitions are proprietary and are not represented here.
 
+---
 
-
-\---
-
-
-
-\# 3. Structured Input State
-
-
+# 3. Structured Input State
 
 Rather than presenting a language model with loosely organized information, Sacbé constructs an explicit representation of the current decision context.
 
-
-
 An abstract example might resemble:
-
-
 
 ```json
 
 {
 
-&#x20; "observation\_time": "TIMESTAMP",
+&#x20; "observation_time": "TIMESTAMP",
 
-&#x20; "data\_status": "VALID",
+&#x20; "data_status": "VALID",
 
 &#x20; "context": {
 
-&#x20;   "state\_a": "DEFINED",
+&#x20;   "state_a": "DEFINED",
 
-&#x20;   "state\_b": "DEFINED",
+&#x20;   "state_b": "DEFINED",
 
-&#x20;   "state\_c": "DEFINED"
+&#x20;   "state_c": "DEFINED"
 
 &#x20; },
 
-&#x20; "missing\_information": \[],
+&#x20; "missing_information": \[],
 
 &#x20; "conflicts": \[]
 
@@ -360,57 +296,35 @@ An abstract example might resemble:
 
 ```
 
-
-
 This is purely illustrative.
-
-
 
 It does not represent Sacbé's actual variables, states, signals, or private schema.
 
-
-
 The important architectural property is that model reasoning starts from a defined system state rather than an unstructured narrative.
 
+---
 
-
-\---
-
-
-
-\# 4. AI Interpretation Layer
-
-
+# 4. AI Interpretation Layer
 
 The first AI-assisted layer operates on structured context.
 
-
-
 Its role is interpretation, not authorization.
-
-
 
 Potential responsibilities include:
 
+- synthesizing multiple observations;
 
+- identifying contextual relationships;
 
-\- synthesizing multiple observations;
+- recognizing ambiguity;
 
-\- identifying contextual relationships;
+- detecting disagreement;
 
-\- recognizing ambiguity;
+- representing uncertainty;
 
-\- detecting disagreement;
-
-\- representing uncertainty;
-
-\- producing structured intermediate output.
-
-
+- producing structured intermediate output.
 
 Conceptually:
-
-
 
 ```text
 
@@ -430,11 +344,7 @@ Structured context state
 
 ```
 
-
-
 This creates separation between:
-
-
 
 ```text
 
@@ -442,11 +352,7 @@ What the system observes
 
 ```
 
-
-
 and:
-
-
 
 ```text
 
@@ -454,89 +360,57 @@ How the system interprets the current context
 
 ```
 
+---
 
-
-\---
-
-
-
-\# 5. Structured Intermediate State
-
-
+# 5. Structured Intermediate State
 
 The output of an AI reasoning stage should not exist only as natural-language prose.
 
-
-
 Instead, relevant conclusions are represented as structured state.
 
-
-
 An abstract example:
-
-
 
 ```json
 
 {
 
-&#x20; "context\_status": "DEFINED",
+&#x20; "context_status": "DEFINED",
 
-&#x20; "uncertainty\_status": "DEFINED",
+&#x20; "uncertainty_status": "DEFINED",
 
-&#x20; "conflict\_detected": false,
+&#x20; "conflict_detected": false,
 
-&#x20; "required\_context\_present": true
+&#x20; "required_context_present": true
 
 }
 
 ```
 
-
-
 Again, this is illustrative only.
-
-
 
 The actual Sacbé state model remains private.
 
-
-
 Structured intermediate state makes handoffs between components:
 
+- machine-readable;
 
+- inspectable;
 
-\- machine-readable;
+- testable;
 
-\- inspectable;
+- replayable;
 
-\- testable;
-
-\- replayable;
-
-\- versionable.
-
-
+- versionable.
 
 It also reduces the risk that downstream stages must infer what an earlier model response "meant."
 
+---
 
-
-\---
-
-
-
-\# 6. Decision Reasoning Layer
-
-
+# 6. Decision Reasoning Layer
 
 A subsequent AI-assisted stage evaluates the structured context against the current decision problem.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -556,31 +430,17 @@ Candidate decision state
 
 ```
 
-
-
 This layer may use AI where contextual interpretation would be difficult or brittle to express entirely through deterministic software.
 
-
-
-However, the result remains a \*\*candidate state\*\*.
-
-
+However, the result remains a **candidate state**.
 
 It is not automatically authorized.
 
+---
 
-
-\---
-
-
-
-\# 7. Interpretation Is Not Authority
-
-
+# 7. Interpretation Is Not Authority
 
 One of the most important boundaries in the architecture is:
-
-
 
 ```text
 
@@ -592,63 +452,41 @@ System authorization
 
 ```
 
-
-
 A model may produce:
 
+- a coherent explanation;
 
+- a high-confidence conclusion;
 
-\- a coherent explanation;
-
-\- a high-confidence conclusion;
-
-\- a valid structured output;
-
-
+- a valid structured output;
 
 and the system may still reject the resulting candidate.
 
-
-
 This separation protects the workflow from treating persuasive language as operational authority.
 
+---
 
-
-\---
-
-
-
-\# 8. Deterministic Validation Layer
-
-
+# 8. Deterministic Validation Layer
 
 Candidate states enter a deterministic validation layer before they are permitted to progress.
 
-
-
 This layer can enforce categories of controls such as:
 
+- schema validity;
 
+- required information;
 
-\- schema validity;
+- permitted state transitions;
 
-\- required information;
+- internal consistency;
 
-\- permitted state transitions;
+- hard system constraints;
 
-\- internal consistency;
+- authorization conditions;
 
-\- hard system constraints;
-
-\- authorization conditions;
-
-\- execution prerequisites.
-
-
+- execution prerequisites.
 
 Conceptually:
-
-
 
 ```text
 
@@ -702,83 +540,49 @@ Authorization eligible
 
 ```
 
-
-
 The actual constraints and authorization logic used by Sacbé are proprietary.
 
+---
 
-
-\---
-
-
-
-\# 9. Decision State Machine
-
-
+# 9. Decision State Machine
 
 A controlled decision workflow benefits from explicit terminal states.
 
-
-
 A generic implementation could conceptually distinguish:
-
-
 
 ```text
 
 AUTHORIZED
 
-NO\_ACTION
+NO_ACTION
 
-INSUFFICIENT\_DATA
+INSUFFICIENT_DATA
 
-INVALID\_STATE
+INVALID_STATE
 
-SYSTEM\_ERROR
+SYSTEM_ERROR
 
 ```
 
-
-
 These names are illustrative.
-
-
 
 They do not represent Sacbé's actual private decision states.
 
-
-
 The architectural principle is what matters:
 
+> **The system must be capable of stopping explicitly rather than forcing every invocation into an action.**
 
+---
 
-> \*\*The system must be capable of stopping explicitly rather than forcing every invocation into an action.\*\*
-
-
-
-\---
-
-
-
-\# 10. Safe-Stop Philosophy
-
-
+# 10. Safe-Stop Philosophy
 
 Sacbé is designed around:
 
-
-
-> \*\*Uncertainty does not create permission.\*\*
-
-
+> **Uncertainty does not create permission.**
 
 If the system cannot establish that required conditions are satisfied, it should preserve that uncertainty rather than convert it into authorization.
 
-
-
 Generic examples:
-
-
 
 ```text
 
@@ -786,25 +590,17 @@ Missing required information
 
 &#x20;       → Safe Stop
 
-
-
 Invalid state
 
 &#x20;       → Safe Stop
-
-
 
 Unresolved conflict
 
 &#x20;       → Safe Stop
 
-
-
 Failed deterministic validation
 
 &#x20;       → Safe Stop
-
-
 
 Required dependency unavailable
 
@@ -812,19 +608,11 @@ Required dependency unavailable
 
 ```
 
+---
 
-
-\---
-
-
-
-\# 11. Missing-Data Handling
-
-
+# 11. Missing-Data Handling
 
 The architecture distinguishes between:
-
-
 
 ```text
 
@@ -832,11 +620,7 @@ The architecture distinguishes between:
 
 ```
 
-
-
 and:
-
-
 
 ```text
 
@@ -844,39 +628,21 @@ and:
 
 ```
 
-
-
 These are not equivalent.
-
-
 
 Missing required information becomes an explicit system condition.
 
-
-
 The AI layer is not treated as an authoritative source for information the system does not possess.
 
+---
 
-
-\---
-
-
-
-\# 12. Conflict Handling
-
-
+# 12. Conflict Handling
 
 Real decision systems may receive information that does not agree.
 
-
-
 Sacbé treats disagreement as an explicit condition rather than allowing AI to silently remove it.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -916,63 +682,43 @@ Observation B ────┘
 
 ```
 
-
-
 Potential architectural mechanisms include:
 
+- explicit conflict flags;
 
+- additional validation;
 
-\- explicit conflict flags;
+- structured uncertainty;
 
-\- additional validation;
+- controlled resolution;
 
-\- structured uncertainty;
+- human review;
 
-\- controlled resolution;
-
-\- human review;
-
-\- no-action outcomes.
-
-
+- no-action outcomes.
 
 The private Sacbé conflict-resolution logic is not disclosed.
 
+---
 
-
-\---
-
-
-
-\# 13. Model Output Validation
-
-
+# 13. Model Output Validation
 
 Structured AI output is still treated as untrusted input.
 
-
-
 Potential failures include:
 
+- malformed output;
 
+- missing required fields;
 
-\- malformed output;
+- unsupported values;
 
-\- missing required fields;
+- contradictory fields;
 
-\- unsupported values;
+- invalid state combinations;
 
-\- contradictory fields;
-
-\- invalid state combinations;
-
-\- explanations inconsistent with structured results.
-
-
+- explanations inconsistent with structured results.
 
 Conceptually:
-
-
 
 ```text
 
@@ -1016,31 +762,17 @@ Deterministic validation
 
 ```
 
-
-
 A successful model call is not equivalent to a valid system decision.
 
+---
 
-
-\---
-
-
-
-\# 14. Validation at Boundaries
-
-
+# 14. Validation at Boundaries
 
 Validation is not performed only once.
 
-
-
 Different boundaries require different checks.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1050,15 +782,11 @@ External data
 
 Input validation
 
-
-
 Structured state
 
 &#x20;    ↓
 
 Schema validation
-
-
 
 AI interpretation
 
@@ -1066,15 +794,11 @@ AI interpretation
 
 Output validation
 
-
-
 Candidate decision
 
 &#x20;    ↓
 
 Deterministic validation
-
-
 
 Authorized output
 
@@ -1084,27 +808,15 @@ Execution safeguards
 
 ```
 
-
-
 This reduces the risk that an error introduced in one stage silently propagates through the rest of the workflow.
 
+---
 
-
-\---
-
-
-
-\# 15. Audit Layer
-
-
+# 15. Audit Layer
 
 Consequential workflows should be reconstructable at the system level.
 
-
-
 A decision record can conceptually contain:
-
-
 
 ```text
 
@@ -1130,69 +842,47 @@ Error state
 
 ```
 
-
-
 This provides support for:
 
+- debugging;
 
+- evaluation;
 
-\- debugging;
+- regression analysis;
 
-\- evaluation;
+- model comparison;
 
-\- regression analysis;
+- operational monitoring;
 
-\- model comparison;
-
-\- operational monitoring;
-
-\- incident investigation.
-
-
+- incident investigation.
 
 No real Sacbé decision records are included in this repository.
 
+---
 
-
-\---
-
-
-
-\# 16. Versioning
-
-
+# 16. Versioning
 
 AI-system behavior can change even when business intent remains constant.
 
-
-
 Potential sources of behavioral change include:
 
+- model updates;
 
+- prompt or configuration changes;
 
-\- model updates;
+- schema changes;
 
-\- prompt or configuration changes;
+- preprocessing changes;
 
-\- schema changes;
+- data-source changes;
 
-\- preprocessing changes;
+- orchestration changes;
 
-\- data-source changes;
-
-\- orchestration changes;
-
-\- deterministic-control changes.
-
-
+- deterministic-control changes.
 
 A mature architecture therefore versions more than application code.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1212,27 +902,15 @@ Decision
 
 ```
 
-
-
 This improves reproducibility and makes system migrations safer.
 
+---
 
-
-\---
-
-
-
-\# 17. Model Orchestration
-
-
+# 17. Model Orchestration
 
 Sacbé is designed as a staged workflow rather than a single monolithic AI call.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1270,147 +948,93 @@ Validate again
 
 ```
 
-
-
 The orchestration layer determines:
 
+- sequencing;
 
+- state handoffs;
 
-\- sequencing;
+- required validations;
 
-\- state handoffs;
+- retry behavior;
 
-\- required validations;
-
-\- retry behavior;
-
-\- termination behavior.
-
-
+- termination behavior.
 
 The model does not control the orchestration layer itself.
 
+---
 
-
-\---
-
-
-
-\# 18. Failure Domains
-
-
+# 18. Failure Domains
 
 Sacbé separates failures into different categories.
 
-
-
-\## Data failures
-
-
+## Data failures
 
 Examples:
 
+- information unavailable;
 
+- stale information;
 
-\- information unavailable;
+- malformed data;
 
-\- stale information;
+- incomplete state.
 
-\- malformed data;
-
-\- incomplete state.
-
-
-
-\## Model failures
-
-
+## Model failures
 
 Examples:
 
+- unsupported inference;
 
+- incorrect interpretation;
 
-\- unsupported inference;
+- malformed structured output;
 
-\- incorrect interpretation;
+- inconsistent reasoning.
 
-\- malformed structured output;
-
-\- inconsistent reasoning.
-
-
-
-\## Orchestration failures
-
-
+## Orchestration failures
 
 Examples:
 
+- incorrect stage sequencing;
 
+- failed state handoff;
 
-\- incorrect stage sequencing;
+- stale-state reuse;
 
-\- failed state handoff;
+- timeout or retry errors.
 
-\- stale-state reuse;
-
-\- timeout or retry errors.
-
-
-
-\## Validation failures
-
-
+## Validation failures
 
 Examples:
 
+- schema mismatch;
 
+- invalid transition;
 
-\- schema mismatch;
+- failed invariant;
 
-\- invalid transition;
+- prohibited candidate state.
 
-\- failed invariant;
-
-\- prohibited candidate state.
-
-
-
-\## Execution failures
-
-
+## Execution failures
 
 Examples:
 
+- unavailable dependency;
 
+- rejected external action;
 
-\- unavailable dependency;
-
-\- rejected external action;
-
-\- uncertain completion state.
-
-
+- uncertain completion state.
 
 Separating failure domains makes debugging and remediation more targeted.
 
+---
 
-
-\---
-
-
-
-\# 19. Evaluation Architecture
-
-
+# 19. Evaluation Architecture
 
 Evaluation is treated as a system capability.
 
-
-
 A generic evaluation flow can look like:
-
-
 
 ```text
 
@@ -1450,55 +1074,37 @@ Historical or synthetic cases
 
 ```
 
-
-
 Relevant architectural evaluation categories include:
 
+- normal-input consistency;
 
+- missing-data handling;
 
-\- normal-input consistency;
+- conflicting information;
 
-\- missing-data handling;
+- malformed input;
 
-\- conflicting information;
+- malformed structured output;
 
-\- malformed input;
+- invalid state transitions;
 
-\- malformed structured output;
+- deterministic-control violations;
 
-\- invalid state transitions;
+- dependency failures;
 
-\- deterministic-control violations;
-
-\- dependency failures;
-
-\- behavioral regression after system changes.
-
-
+- behavioral regression after system changes.
 
 Trading-specific evaluation cases remain private.
 
+---
 
-
-\---
-
-
-
-\# 20. Regression Testing
-
-
+# 20. Regression Testing
 
 Changes to AI systems can create behavioral drift.
 
-
-
 A candidate version can therefore be evaluated against known system invariants.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1528,69 +1134,41 @@ Known evaluation case
 
 ```
 
-
-
 The key question is not simply:
-
-
 
 > "Did the new version produce a good answer?"
 
-
-
 It is:
 
+> **"Did the new version preserve the system behaviors that must remain true?"**
 
+---
 
-> \*\*"Did the new version preserve the system behaviors that must remain true?"\*\*
-
-
-
-\---
-
-
-
-\# 21. Human-in-the-Loop Design
-
-
+# 21. Human-in-the-Loop Design
 
 Human involvement can exist as an explicit architectural component.
 
-
-
 Humans may participate in:
 
+- reviewing ambiguous states;
 
+- investigating system failures;
 
-\- reviewing ambiguous states;
+- assessing unusual conditions;
 
-\- investigating system failures;
+- supervising model migrations;
 
-\- assessing unusual conditions;
+- analyzing evaluation failures;
 
-\- supervising model migrations;
-
-\- analyzing evaluation failures;
-
-\- controlling external execution.
-
-
+- controlling external execution.
 
 Human involvement is therefore part of the system design rather than an informal fallback.
 
+---
 
-
-\---
-
-
-
-\# 22. Execution Boundary
-
-
+# 22. Execution Boundary
 
 Decision generation and external execution are intentionally separate.
-
-
 
 ```text
 
@@ -1616,31 +1194,17 @@ External action
 
 ```
 
-
-
 This boundary allows the analytical system to mature independently from execution automation.
-
-
 
 It also prevents an AI reasoning component from receiving unrestricted authority over external action.
 
-
-
 The private Sacbé execution implementation is intentionally excluded.
 
+---
 
-
-\---
-
-
-
-\# 23. Execution Confirmation
-
-
+# 23. Execution Confirmation
 
 A consequential system should distinguish:
-
-
 
 ```text
 
@@ -1648,11 +1212,7 @@ Action requested
 
 ```
 
-
-
 from:
-
-
 
 ```text
 
@@ -1660,11 +1220,7 @@ Action confirmed
 
 ```
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1696,27 +1252,15 @@ Confirmed  Unknown
 
 ```
 
-
-
 An uncertain external state should remain uncertain until resolved.
 
+---
 
-
-\---
-
-
-
-\# 24. Idempotency
-
-
+# 24. Idempotency
 
 Where consequential external writes exist, repeated requests should not automatically create repeated outcomes.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1752,85 +1296,55 @@ state
 
 ```
 
-
-
 This helps protect against duplicate actions caused by:
 
+- retries;
 
+- network failures;
 
-\- retries;
+- process restarts;
 
-\- network failures;
-
-\- process restarts;
-
-\- orchestration errors.
-
-
+- orchestration errors.
 
 The private execution design is not documented.
 
+---
 
-
-\---
-
-
-
-\# 25. Observability
-
-
+# 25. Observability
 
 A production-grade system should provide visibility into how workflows behave.
 
-
-
 Useful system-quality metrics may include:
 
+- workflow completion rate;
 
+- validation-failure rate;
 
-\- workflow completion rate;
+- missing-data frequency;
 
-\- validation-failure rate;
+- model-output parsing failures;
 
-\- missing-data frequency;
+- dependency failures;
 
-\- model-output parsing failures;
+- retry frequency;
 
-\- dependency failures;
+- latency;
 
-\- retry frequency;
+- human-review frequency;
 
-\- latency;
-
-\- human-review frequency;
-
-\- regression failures by version.
-
-
+- regression failures by version.
 
 These metrics measure operational reliability.
 
-
-
 This repository intentionally excludes trading-performance metrics.
 
+---
 
-
-\---
-
-
-
-\# 26. Trust Boundaries
-
-
+# 26. Trust Boundaries
 
 Different components deserve different levels of trust and authority.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1844,11 +1358,7 @@ Model reasoning
 
 Model-generated structured output
 
-
-
 &#x20;           ↓
-
-
 
 VALIDATION \& CONTROL
 
@@ -1868,31 +1378,17 @@ Audit records
 
 ```
 
-
-
 This does not mean deterministic software cannot contain bugs.
-
-
 
 It means authority should live in components whose behavior can be made explicit, testable, and reproducible.
 
+---
 
-
-\---
-
-
-
-\# 27. Progressive Automation
-
-
+# 27. Progressive Automation
 
 Sacbé's architecture supports automation by layer.
 
-
-
-\### Stage 1 — Human-operated AI assistance
-
-
+### Stage 1 — Human-operated AI assistance
 
 ```text
 
@@ -1912,11 +1408,7 @@ Human executes
 
 ```
 
-
-
-\### Stage 2 — Structured workflow
-
-
+### Stage 2 — Structured workflow
 
 ```text
 
@@ -1936,11 +1428,7 @@ Human execution
 
 ```
 
-
-
-\### Stage 3 — Automated operations
-
-
+### Stage 3 — Automated operations
 
 ```text
 
@@ -1968,11 +1456,7 @@ Human-controlled execution
 
 ```
 
-
-
-\### Stage 4 — Controlled execution
-
-
+### Stage 4 — Controlled execution
 
 ```text
 
@@ -2000,63 +1484,43 @@ Monitoring
 
 ```
 
-
-
 Progress toward greater automation depends on system reliability and control maturity, not simply on the desire for autonomy.
 
+---
 
-
-\---
-
-
-
-\# 28. Security and Operational Controls
-
-
+# 28. Security and Operational Controls
 
 A mature implementation would require controls such as:
 
+- secrets management;
 
+- least-privilege credentials;
 
-\- secrets management;
+- authenticated integrations;
 
-\- least-privilege credentials;
+- encrypted transport;
 
-\- authenticated integrations;
+- environment separation;
 
-\- encrypted transport;
+- access controls;
 
-\- environment separation;
+- audit logging;
 
-\- access controls;
+- configuration management;
 
-\- audit logging;
+- dependency monitoring;
 
-\- configuration management;
+- controlled releases;
 
-\- dependency monitoring;
-
-\- controlled releases;
-
-\- rollback capability.
-
-
+- rollback capability.
 
 External execution should receive stronger safeguards than analytical components.
 
+---
 
-
-\---
-
-
-
-\# 29. Architectural Summary
-
-
+# 29. Architectural Summary
 
 At its highest level, Sacbé can be represented as:
-
-
 
 ```text
 
@@ -2088,59 +1552,31 @@ Execute through a controlled boundary
 
 ```
 
-
-
 AI contributes contextual intelligence.
-
-
 
 Structured software provides control.
 
-
-
 The system is designed around the interaction between both.
 
+---
 
-
-\---
-
-
-
-\# Proprietary Boundary
-
-
+# Proprietary Boundary
 
 Sacbé is a proprietary AI-assisted market decision system.
 
-
-
 This document intentionally excludes all information that could be used to reconstruct its underlying trading methodology or private implementation.
-
-
 
 That includes proprietary inputs, decision logic, rules, parameters, prompts, private state definitions, implementation details, execution methods, datasets, and results.
 
-
-
 Examples, schemas, states, diagrams, and architectural flows are intentionally abstract and may differ materially from the private implementation.
-
-
 
 The purpose of this document is to demonstrate controlled AI-system architecture — not to explain how Sacbé generates trading decisions.
 
+---
 
+> **The architecture is public. The methodology is not.**
 
-\---
-
-
-
-> \*\*The architecture is public. The methodology is not.\*\*
-
-
-
-\---
-
-
+---
 
 © 2026 Jaime Elizondo. All rights reserved.
 

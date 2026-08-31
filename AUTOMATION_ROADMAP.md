@@ -1,74 +1,44 @@
-\# Sacbé — Automation Roadmap
+# Sacbé — Automation Roadmap
 
-
-
-\## Overview
-
-
+## Overview
 
 Sacbé is designed to evolve from a human-operated AI-assisted workflow toward a progressively more automated market decision system.
 
-
-
 The objective is not maximum autonomy.
-
-
 
 The objective is to automate repeatable operational work while preserving:
 
+- explicit system state;
 
+- deterministic controls;
 
-\- explicit system state;
+- validation gates;
 
-\- deterministic controls;
+- auditability;
 
-\- validation gates;
+- safe failure behavior;
 
-\- auditability;
+- clear authorization boundaries;
 
-\- safe failure behavior;
-
-\- clear authorization boundaries;
-
-\- controlled external execution.
-
-
+- controlled external execution.
 
 Automation is introduced by layer rather than through a single transition from manual operation to full autonomy.
 
-
-
 This document describes that architectural evolution at a high level only.
-
-
 
 The underlying trading methodology and private implementation remain proprietary.
 
+---
 
-
-\---
-
-
-
-\# 1. Automation Principle
-
-
+# 1. Automation Principle
 
 The central principle is:
 
-
-
-> \*\*Automate repeatable process before automating consequential authority.\*\*
-
-
+> **Automate repeatable process before automating consequential authority.**
 
 Many components of an AI-assisted decision workflow can be automated safely before external execution is automated.
 
-
-
 Examples include:
-
-
 
 ```text
 
@@ -100,73 +70,47 @@ Evaluation
 
 ```
 
-
-
 Each layer can mature independently.
 
+---
 
-
-\---
-
-
-
-\# 2. Why Progressive Automation?
-
-
+# 2. Why Progressive Automation?
 
 A fully automated decision workflow combines several distinct sources of risk:
 
+- data failures;
 
+- model failures;
 
-\- data failures;
+- software defects;
 
-\- model failures;
+- orchestration failures;
 
-\- software defects;
+- infrastructure failures;
 
-\- orchestration failures;
-
-\- infrastructure failures;
-
-\- external-action failures.
-
-
+- external-action failures.
 
 Automating everything simultaneously makes failures harder to isolate.
 
-
-
 Progressive automation allows each layer to be:
 
+- observed;
 
+- evaluated;
 
-\- observed;
+- hardened;
 
-\- evaluated;
+- tested;
 
-\- hardened;
-
-\- tested;
-
-\- monitored;
-
-
+- monitored;
 
 before additional authority is introduced.
 
+---
 
-
-\---
-
-
-
-\# 3. Automation Maturity Model
-
-
+# 3. Automation Maturity Model
 
 Sacbé's automation path can be represented conceptually as four stages.
-
-
 
 ```text
 
@@ -194,27 +138,15 @@ Controlled External Execution
 
 ```
 
-
-
 These stages describe architectural maturity rather than a fixed development timeline.
-
-
 
 Advancement depends on system reliability and control quality.
 
+---
 
-
-\---
-
-
-
-\# 4. Stage 1 — AI-Assisted Human Workflow
-
-
+# 4. Stage 1 — AI-Assisted Human Workflow
 
 At the earliest stage, humans remain responsible for many operational steps.
-
-
 
 ```text
 
@@ -242,79 +174,51 @@ Human executes externally
 
 ```
 
-
-
 AI primarily functions as a reasoning assistant.
-
-
 
 This stage helps reveal:
 
+- recurring workflow steps;
 
+- required information;
 
-\- recurring workflow steps;
+- ambiguous conditions;
 
-\- required information;
+- common failure modes;
 
-\- ambiguous conditions;
+- useful output structures;
 
-\- common failure modes;
+- controls that should become explicit.
 
-\- useful output structures;
+---
 
-\- controls that should become explicit.
-
-
-
-\---
-
-
-
-\# 5. What Manual Operation Teaches
-
-
+# 5. What Manual Operation Teaches
 
 Manual operation provides information that architecture diagrams alone cannot.
 
-
-
 It helps identify:
 
+- which steps are genuinely repetitive;
 
+- where information frequently goes missing;
 
-\- which steps are genuinely repetitive;
+- where operators make implicit assumptions;
 
-\- where information frequently goes missing;
+- where AI output becomes inconsistent;
 
-\- where operators make implicit assumptions;
+- where deterministic controls are required;
 
-\- where AI output becomes inconsistent;
-
-\- where deterministic controls are required;
-
-\- where human judgment remains valuable.
-
-
+- where human judgment remains valuable.
 
 The purpose is not to preserve manual work indefinitely.
 
-
-
 It is to understand the workflow before encoding it.
 
+---
 
-
-\---
-
-
-
-\# 6. Stage 2 — Structured Decision Workflow
-
-
+# 6. Stage 2 — Structured Decision Workflow
 
 The next maturity stage converts informal steps into explicit system components.
-
-
 
 ```text
 
@@ -350,69 +254,45 @@ Human-controlled execution
 
 ```
 
-
-
 The most important change at this stage is not autonomy.
 
+It is **structure**.
 
+---
 
-It is \*\*structure\*\*.
-
-
-
-\---
-
-
-
-\# 7. Stage 2 Capabilities
-
-
+# 7. Stage 2 Capabilities
 
 A structured workflow can introduce:
 
+- defined input schemas;
 
+- required-field validation;
 
-\- defined input schemas;
+- structured model outputs;
 
-\- required-field validation;
+- explicit system states;
 
-\- structured model outputs;
+- controlled state transitions;
 
-\- explicit system states;
+- deterministic validation;
 
-\- controlled state transitions;
+- decision identifiers;
 
-\- deterministic validation;
+- audit records;
 
-\- decision identifiers;
+- version tracking;
 
-\- audit records;
-
-\- version tracking;
-
-\- repeatable evaluation cases.
-
-
+- repeatable evaluation cases.
 
 These capabilities make later automation more reliable.
 
+---
 
-
-\---
-
-
-
-\# 8. Stage 3 — Automated Decision Operations
-
-
+# 8. Stage 3 — Automated Decision Operations
 
 Once the workflow is sufficiently structured, routine operational steps can be automated.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -448,51 +328,33 @@ Human-controlled execution
 
 ```
 
-
-
 At this stage, the analytical workflow can operate with significantly less manual transfer of information.
-
-
 
 External execution can remain separately controlled.
 
+---
 
-
-\---
-
-
-
-\# 9. Automating the Data Layer
-
-
+# 9. Automating the Data Layer
 
 The data layer is a natural early candidate for automation.
 
-
-
 Potential responsibilities include:
 
+- retrieving required information;
 
+- timestamping observations;
 
-\- retrieving required information;
+- validating availability;
 
-\- timestamping observations;
+- normalizing representations;
 
-\- validating availability;
+- detecting stale information;
 
-\- normalizing representations;
+- identifying missing data;
 
-\- detecting stale information;
-
-\- identifying missing data;
-
-\- building internal state.
-
-
+- building internal state.
 
 Conceptually:
-
-
 
 ```text
 
@@ -516,35 +378,19 @@ Structured input state
 
 ```
 
-
-
 The actual Sacbé data sources and proprietary input definitions are intentionally excluded.
 
+---
 
-
-\---
-
-
-
-\# 10. Data Freshness
-
-
+# 10. Data Freshness
 
 Automation increases the importance of explicit freshness controls.
 
-
-
 A human operator may intuitively notice that information is outdated.
-
-
 
 Software requires that condition to be represented explicitly.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -572,27 +418,15 @@ Reject    Continue
 
 ```
 
-
-
 Correct formatting alone does not guarantee that data remains operationally valid.
 
+---
 
-
-\---
-
-
-
-\# 11. Data Quality State
-
-
+# 11. Data Quality State
 
 Automated ingestion can assign explicit quality states rather than silently accepting imperfect information.
 
-
-
 Generic examples include:
-
-
 
 ```text
 
@@ -610,27 +444,15 @@ UNAVAILABLE
 
 ```
 
-
-
 These labels are illustrative only.
-
-
 
 They do not represent Sacbé's private production state model.
 
+---
 
-
-\---
-
-
-
-\# 12. Automating State Construction
-
-
+# 12. Automating State Construction
 
 Once information has been normalized, the system can construct the model-facing state automatically.
-
-
 
 ```text
 
@@ -650,77 +472,55 @@ Structured input object
 
 ```
 
-
-
 This reduces:
 
+- manual copy-and-paste;
 
+- accidental omissions;
 
-\- manual copy-and-paste;
+- formatting inconsistencies;
 
-\- accidental omissions;
-
-\- formatting inconsistencies;
-
-\- hidden assumptions.
-
-
+- hidden assumptions.
 
 It also allows the same structured state to be:
 
+- logged;
 
+- replayed;
 
-\- logged;
+- compared;
 
-\- replayed;
+- evaluated;
 
-\- compared;
+- versioned.
 
-\- evaluated;
+---
 
-\- versioned.
-
-
-
-\---
-
-
-
-\# 13. Automating AI Orchestration
-
-
+# 13. Automating AI Orchestration
 
 A multi-stage AI system requires orchestration beyond the individual model calls.
 
-
-
 An orchestration layer can manage:
 
+- stage sequencing;
 
+- input preparation;
 
-\- stage sequencing;
+- model invocation;
 
-\- input preparation;
+- structured-output parsing;
 
-\- model invocation;
+- state handoffs;
 
-\- structured-output parsing;
+- retry handling;
 
-\- state handoffs;
+- timeout handling;
 
-\- retry handling;
+- error states;
 
-\- timeout handling;
-
-\- error states;
-
-\- version metadata.
-
-
+- version metadata.
 
 Conceptually:
-
-
 
 ```text
 
@@ -752,31 +552,17 @@ Candidate decision state
 
 ```
 
-
-
 The orchestration layer controls workflow progression.
-
-
 
 The model does not control the orchestration layer itself.
 
+---
 
-
-\---
-
-
-
-\# 14. Bounded Retries
-
-
+# 14. Bounded Retries
 
 Automation should not introduce unlimited retry loops.
 
-
-
 A generic retry policy can look like:
-
-
 
 ```text
 
@@ -814,37 +600,23 @@ Recoverable?
 
 ```
 
-
-
 Retries should remain:
 
+- bounded;
 
+- observable;
 
-\- bounded;
+- state-aware;
 
-\- observable;
+- non-duplicative where consequential actions are involved.
 
-\- state-aware;
+---
 
-\- non-duplicative where consequential actions are involved.
-
-
-
-\---
-
-
-
-\# 15. Automated Model-Output Validation
-
-
+# 15. Automated Model-Output Validation
 
 Every model response can pass through automated validation before being accepted by the system.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -872,31 +644,17 @@ Deterministic controls
 
 ```
 
-
-
 A successful model call is not equivalent to a valid system output.
 
+---
 
-
-\---
-
-
-
-\# 16. Automating Deterministic Controls
-
-
+# 16. Automating Deterministic Controls
 
 Hard system constraints should remain outside the probabilistic AI layer.
 
-
-
 These controls can be evaluated automatically whenever a candidate decision is produced.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -920,31 +678,17 @@ Eligible or rejected
 
 ```
 
-
-
 The actual Sacbé constraints are proprietary.
-
-
 
 The public architecture exposes only the existence of this control layer.
 
+---
 
-
-\---
-
-
-
-\# 17. Automated Safe Stops
-
-
+# 17. Automated Safe Stops
 
 A mature automated workflow should stop automatically when required conditions are not satisfied.
 
-
-
 Examples include:
-
-
 
 ```text
 
@@ -952,31 +696,21 @@ Required information unavailable
 
 &#x20;     → Stop
 
-
-
 Data invalid
 
 &#x20;     → Stop
-
-
 
 Model output malformed
 
 &#x20;     → Stop
 
-
-
 Conflict unresolved
 
 &#x20;     → Stop
 
-
-
 Deterministic validation failed
 
 &#x20;     → Stop
-
-
 
 Required dependency unavailable
 
@@ -984,31 +718,17 @@ Required dependency unavailable
 
 ```
 
-
-
 Automation should make stopping more reliable, not less.
 
+> **Failure to validate is not authorization to act.**
 
+---
 
-> \*\*Failure to validate is not authorization to act.\*\*
-
-
-
-\---
-
-
-
-\# 18. Automated Audit Logging
-
-
+# 18. Automated Audit Logging
 
 Every workflow run can generate a structured audit record automatically.
 
-
-
 A conceptual record might include:
-
-
 
 ```text
 
@@ -1036,27 +756,15 @@ Error state
 
 ```
 
-
-
 This turns operational history into a system asset.
 
+---
 
-
-\---
-
-
-
-\# 19. Automated Evaluation
-
-
+# 19. Automated Evaluation
 
 Evaluation can become part of the automated development and release workflow.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1080,125 +788,83 @@ Regression report
 
 ```
 
-
-
 This creates a repeatable release process rather than relying on subjective inspection.
 
+---
 
-
-\---
-
-
-
-\# 20. Version-Aware Automation
-
-
+# 20. Version-Aware Automation
 
 Every automated decision should be attributable to the system configuration that produced it.
 
-
-
 Relevant metadata can include:
 
+- application version;
 
+- schema version;
 
-\- application version;
+- model version;
 
-\- schema version;
+- prompt or configuration version;
 
-\- model version;
+- deterministic-control version;
 
-\- prompt or configuration version;
-
-\- deterministic-control version;
-
-\- orchestration version.
-
-
+- orchestration version.
 
 This supports:
 
+- reproduction;
 
+- debugging;
 
-\- reproduction;
+- rollback;
 
-\- debugging;
+- regression analysis;
 
-\- rollback;
+- controlled model migration.
 
-\- regression analysis;
+---
 
-\- controlled model migration.
-
-
-
-\---
-
-
-
-\# 21. Monitoring
-
-
+# 21. Monitoring
 
 Once workflows operate automatically, failures may occur without a human observing each individual step.
 
-
-
 Monitoring therefore becomes essential.
-
-
 
 Relevant system-quality metrics may include:
 
+- workflow completion rate;
 
+- missing-data frequency;
 
-\- workflow completion rate;
+- input-validation failures;
 
-\- missing-data frequency;
+- schema failures;
 
-\- input-validation failures;
+- model-call failures;
 
-\- schema failures;
+- retry frequency;
 
-\- model-call failures;
+- deterministic rejection rate;
 
-\- retry frequency;
+- safe-stop rate;
 
-\- deterministic rejection rate;
+- execution failures;
 
-\- safe-stop rate;
+- latency;
 
-\- execution failures;
-
-\- latency;
-
-\- evaluation regressions.
-
-
+- evaluation regressions.
 
 These are operational metrics.
 
-
-
 This repository intentionally excludes trading-performance metrics.
 
+---
 
-
-\---
-
-
-
-\# 22. Alerting
-
-
+# 22. Alerting
 
 Not every system outcome requires human attention.
 
-
-
 A mature implementation should distinguish between:
-
-
 
 ```text
 
@@ -1206,11 +872,7 @@ Expected no-action state
 
 ```
 
-
-
 and:
-
-
 
 ```text
 
@@ -1218,133 +880,85 @@ Operational incident
 
 ```
 
-
-
 Potential alert conditions might include:
 
+- repeated critical dependency failure;
 
+- persistent parsing failure;
 
-\- repeated critical dependency failure;
+- abnormal retry behavior;
 
-\- persistent parsing failure;
+- invalid state transition;
 
-\- abnormal retry behavior;
+- persistence failure;
 
-\- invalid state transition;
+- unknown execution status;
 
-\- persistence failure;
-
-\- unknown execution status;
-
-\- evaluation regression.
-
-
+- evaluation regression.
 
 This prevents normal workflow behavior from being mistaken for a technical incident.
 
+---
 
-
-\---
-
-
-
-\# 23. Observability
-
-
+# 23. Observability
 
 Monitoring answers:
 
-
-
 > "What is happening?"
-
-
 
 Observability should also help answer:
 
-
-
 > "Why did it happen?"
-
-
 
 Useful context can include:
 
+- trace identifiers;
 
+- stage-level timing;
 
-\- trace identifiers;
+- state metadata;
 
-\- stage-level timing;
+- validation outcomes;
 
-\- state metadata;
+- model/configuration information;
 
-\- validation outcomes;
+- error classification;
 
-\- model/configuration information;
-
-\- error classification;
-
-\- retry history.
-
-
+- retry history.
 
 This allows an individual workflow to be traced across multiple components.
 
+---
 
-
-\---
-
-
-
-\# 24. Human-in-the-Loop
-
-
+# 24. Human-in-the-Loop
 
 Greater automation does not eliminate human involvement.
 
-
-
 Instead, human attention becomes more targeted.
-
-
 
 Humans may be most valuable for:
 
+- unresolved ambiguity;
 
+- unusual system states;
 
-\- unresolved ambiguity;
+- operational incidents;
 
-\- unusual system states;
+- model migration review;
 
-\- operational incidents;
+- evaluation failures;
 
-\- model migration review;
-
-\- evaluation failures;
-
-\- uncertain external outcomes.
-
-
+- uncertain external outcomes.
 
 The objective is to remove repetitive manual work while preserving human control where it adds the most value.
 
+---
 
-
-\---
-
-
-
-\# 25. Human Review as an Explicit State
-
-
+# 25. Human Review as an Explicit State
 
 Human involvement should be represented as part of the workflow rather than as an informal workaround.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1378,27 +992,15 @@ Continue   Review state
 
 ```
 
-
-
 This preserves auditability and prevents human intervention from becoming an untracked bypass.
 
+---
 
-
-\---
-
-
-
-\# 26. Stage 4 — Controlled External Execution
-
-
+# 26. Stage 4 — Controlled External Execution
 
 External execution is the highest-authority automation layer.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1434,27 +1036,15 @@ Audit
 
 ```
 
-
-
 Only states that have passed all required upstream gates should reach the execution layer.
 
+---
 
-
-\---
-
-
-
-\# 27. Execution Adapter
-
-
+# 27. Execution Adapter
 
 External systems should be separated from AI reasoning through a controlled execution adapter.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1474,47 +1064,31 @@ External system
 
 ```
 
-
-
 The adapter can enforce:
 
+- allowed actions;
 
+- authentication;
 
-\- allowed actions;
+- input validation;
 
-\- authentication;
+- duplicate protection;
 
-\- input validation;
+- timeout behavior;
 
-\- duplicate protection;
+- confirmation requirements;
 
-\- timeout behavior;
-
-\- confirmation requirements;
-
-\- logging.
-
-
+- logging.
 
 The actual Sacbé execution implementation remains private.
 
+---
 
-
-\---
-
-
-
-\# 28. Least Authority
-
-
+# 28. Least Authority
 
 Each component should receive only the authority necessary for its function.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1522,19 +1096,13 @@ Data ingestion
 
 → information access
 
-
-
 AI reasoning
 
 → interpretation
 
-
-
 Validation layer
 
 → eligibility / authorization checks
-
-
 
 Execution adapter
 
@@ -1542,27 +1110,15 @@ Execution adapter
 
 ```
 
-
-
 The AI reasoning component does not require unrestricted direct access to external execution.
 
+---
 
-
-\---
-
-
-
-\# 29. Execution Confirmation
-
-
+# 29. Execution Confirmation
 
 Submitting an external action is not equivalent to confirming completion.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1590,31 +1146,17 @@ Confirmed  UNKNOWN
 
 ```
 
-
-
 The system should preserve uncertainty when confirmation is unavailable.
 
+---
 
-
-\---
-
-
-
-\# 30. Duplicate Protection
-
-
+# 30. Duplicate Protection
 
 Automation makes duplicate protection increasingly important.
 
-
-
 Retries, process restarts, or network failures should not automatically produce repeated consequential actions.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1646,31 +1188,17 @@ state
 
 ```
 
-
-
 This is a general system-design principle.
-
-
 
 The private Sacbé implementation is intentionally excluded.
 
+---
 
-
-\---
-
-
-
-\# 31. Kill Switch
-
-
+# 31. Kill Switch
 
 A mature automated system should support disabling external action without necessarily disabling analysis.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1698,27 +1226,15 @@ Data + reasoning + validation
 
 ```
 
-
-
 This separates decision-system availability from execution authority.
 
+---
 
-
-\---
-
-
-
-\# 32. Degraded Mode
-
-
+# 32. Degraded Mode
 
 A system may remain useful even when one component is unavailable.
 
-
-
 For example:
-
-
 
 ```text
 
@@ -1738,27 +1254,15 @@ Human-controlled external action
 
 ```
 
-
-
 Degraded operation can preserve functionality without weakening safeguards.
 
+---
 
-
-\---
-
-
-
-\# 33. Rollback
-
-
+# 33. Rollback
 
 Automation increases the importance of controlled rollback.
 
-
-
 A generic response to a bad release might be:
-
-
 
 ```text
 
@@ -1778,35 +1282,23 @@ Previous stable configuration restored
 
 ```
 
-
-
 Relevant versioned components can include:
 
+- application code;
 
+- schemas;
 
-\- application code;
+- prompts or configuration;
 
-\- schemas;
+- orchestration;
 
-\- prompts or configuration;
+- deterministic controls.
 
-\- orchestration;
+---
 
-\- deterministic controls.
-
-
-
-\---
-
-
-
-\# 34. Controlled Release Process
-
-
+# 34. Controlled Release Process
 
 A generic release workflow can look like:
-
-
 
 ```text
 
@@ -1842,27 +1334,15 @@ Monitoring
 
 ```
 
-
-
 Automation should increase release discipline rather than reduce it.
 
+---
 
-
-\---
-
-
-
-\# 35. Environment Separation
-
-
+# 35. Environment Separation
 
 A production-grade architecture should separate environments.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -1878,59 +1358,35 @@ Controlled Production
 
 ```
 
-
-
 Experimental changes should not move directly into consequential external execution.
 
+---
 
-
-\---
-
-
-
-\# 36. Secrets and Credentials
-
-
+# 36. Secrets and Credentials
 
 Automation introduces credentials for external services and infrastructure.
 
-
-
 These should not be embedded in:
 
+- prompts;
 
+- public repositories;
 
-\- prompts;
+- source files;
 
-\- public repositories;
+- logs;
 
-\- source files;
-
-\- logs;
-
-\- model-visible context.
-
-
+- model-visible context.
 
 A mature implementation would use dedicated secrets management and least-privilege credentials.
 
+---
 
-
-\---
-
-
-
-\# 37. Failure Isolation
-
-
+# 37. Failure Isolation
 
 Different failure domains should remain distinguishable.
 
-
-
 For example:
-
-
 
 ```text
 
@@ -1938,19 +1394,13 @@ Model provider failure
 
 ≠ permission to invent a decision
 
-
-
 Logging failure
 
 ≠ evidence of successful completion
 
-
-
 Execution dependency failure
 
 ≠ successful execution
-
-
 
 Monitoring failure
 
@@ -1958,27 +1408,15 @@ Monitoring failure
 
 ```
 
-
-
 Each failure should produce an explicit system state.
 
+---
 
-
-\---
-
-
-
-\# 38. Recovery
-
-
+# 38. Recovery
 
 Recovery behavior depends on the failure type.
 
-
-
 Generic examples include:
-
-
 
 ```text
 
@@ -1986,25 +1424,17 @@ Temporary dependency failure
 
 → controlled retry
 
-
-
 Malformed model output
 
 → bounded re-evaluation
-
-
 
 Stale information
 
 → reacquire data
 
-
-
 Unknown external state
 
 → investigate before retry
-
-
 
 Regression after release
 
@@ -2012,27 +1442,15 @@ Regression after release
 
 ```
 
-
-
 Recovery should never silently weaken an authorization boundary.
 
+---
 
-
-\---
-
-
-
-\# 39. Automation Prioritization
-
-
+# 39. Automation Prioritization
 
 Not all automation creates equal value.
 
-
-
 A useful prioritization principle is:
-
-
 
 ```text
 
@@ -2056,11 +1474,7 @@ Earlier automation candidate
 
 ```
 
-
-
 By contrast:
-
-
 
 ```text
 
@@ -2080,69 +1494,43 @@ Later automation candidate
 
 ```
 
-
-
 This encourages automation to progress according to controllability rather than novelty.
 
+---
 
-
-\---
-
-
-
-\# 40. What Should Remain Deterministic?
-
-
+# 40. What Should Remain Deterministic?
 
 As automation expands, certain responsibilities should remain explicit and testable.
 
-
-
 Examples include:
 
+- schema enforcement;
 
+- required-field checks;
 
-\- schema enforcement;
+- allowed state transitions;
 
-\- required-field checks;
+- hard system constraints;
 
-\- allowed state transitions;
+- authorization conditions;
 
-\- hard system constraints;
+- duplicate protection;
 
-\- authorization conditions;
+- retry limits;
 
-\- duplicate protection;
-
-\- retry limits;
-
-\- execution safeguards.
-
-
+- execution safeguards.
 
 AI can assist with interpretation.
 
-
-
 It should not make these boundaries implicit.
 
+---
 
-
-\---
-
-
-
-\# 41. What AI Adds
-
-
+# 41. What AI Adds
 
 AI is most valuable where contextual interpretation would otherwise be brittle or difficult to express through conventional rules.
 
-
-
 Conceptually:
-
-
 
 ```text
 
@@ -2150,19 +1538,13 @@ Deterministic software
 
 → exact constraints
 
-
-
 AI
 
 → contextual interpretation
 
-
-
 Orchestration
 
 → controlled sequencing
-
-
 
 Evaluation
 
@@ -2170,23 +1552,13 @@ Evaluation
 
 ```
 
-
-
 The architecture uses different components for different problem types rather than expecting AI to handle every responsibility.
 
+---
 
-
-\---
-
-
-
-\# 42. Target Architecture
-
-
+# 42. Target Architecture
 
 At maturity, the architecture can conceptually resemble:
-
-
 
 ```text
 
@@ -2262,11 +1634,7 @@ At maturity, the architecture can conceptually resemble:
 
 ```
 
-
-
 Supporting the full workflow:
-
-
 
 ```text
 
@@ -2284,131 +1652,69 @@ Rollback
 
 ```
 
+---
 
-
-\---
-
-
-
-\# 43. What Automation Does Not Change
-
-
+# 43. What Automation Does Not Change
 
 Greater automation does not change Sacbé's central architectural principles.
 
-
-
 The system should continue to preserve:
-
-
 
 ```text
 
 Structured inputs
 
-
-
 Explicit state
-
-
 
 AI / authority separation
 
-
-
 Deterministic controls
-
-
 
 Safe-stop behavior
 
-
-
 Auditability
 
-
-
 Evaluation before release
-
-
 
 Controlled execution
 
 ```
 
-
-
 Automation changes who performs a step.
-
-
 
 It should not remove the control around that step.
 
+---
 
-
-\---
-
-
-
-\# 44. Desired End State
-
-
+# 44. Desired End State
 
 The objective is not a system where:
 
-
-
 > "AI autonomously controls everything."
-
-
 
 The desired end state is:
 
+> **A system where repeatable operations are automated, probabilistic reasoning is bounded, consequential authority is explicit, and important state transitions remain testable and auditable.**
 
+---
 
-> \*\*A system where repeatable operations are automated, probabilistic reasoning is bounded, consequential authority is explicit, and important state transitions remain testable and auditable.\*\*
-
-
-
-\---
-
-
-
-\# Proprietary Boundary
-
-
+# Proprietary Boundary
 
 Sacbé is a proprietary AI-assisted market decision system.
 
-
-
 This roadmap describes general architectural patterns for progressively automating an AI-assisted decision workflow.
-
-
 
 The underlying trading methodology, proprietary inputs, decision logic, rules, parameters, prompts, private state definitions, implementation details, external integrations, private datasets, and results are intentionally excluded.
 
-
-
 Examples, diagrams, states, and automation stages are deliberately abstract and may differ materially from the private implementation.
-
-
 
 The purpose of this document is to demonstrate a controlled path from AI-assisted operation toward greater automation without disclosing how Sacbé generates trading decisions.
 
+---
 
+> **The automation architecture is public. The underlying decision methodology is not.**
 
-\---
-
-
-
-> \*\*The automation architecture is public. The underlying decision methodology is not.\*\*
-
-
-
-\---
-
-
+---
 
 © 2026 Jaime Elizondo. All rights reserved.
 
