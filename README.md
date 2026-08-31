@@ -87,63 +87,34 @@ The purpose of this repository is to demonstrate AI system architecture and engi
 ## High-Level Architecture
 
 ```text
-
 External Market Data
-
-&#x20;       │
-
-&#x20;       ▼
-
-Data Validation \& Normalization
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
+Data Validation & Normalization
+        │
+        ▼
 Structured Input State
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 AI Interpretation Layer
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Structured Intermediate State
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Rule-Constrained Decision Layer
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Independent Validation Gates
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Structured Decision Output
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Logging / Audit Trail
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Controlled Execution Boundary
-
 ```
 
 The architecture is designed so that no single model response becomes an executable decision without passing through additional controls.
@@ -217,33 +188,19 @@ The system decomposes the decision workflow into separate reasoning and validati
 Conceptually:
 
 ```text
-
 Context interpretation
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Structured state
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Decision reasoning
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Validation
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Authorized output
-
 ```
 
 This makes failures easier to isolate, evaluate, and debug than a single model invocation responsible for the entire workflow.
@@ -317,55 +274,30 @@ The system uses explicit validation gates between reasoning and action.
 Conceptually:
 
 ```text
-
 Model output
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Schema valid?
-
-&#x20;     │
-
-&#x20;     ├── No → Reject
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── No → Reject
+      │
+      ▼
 Required data present?
-
-&#x20;     │
-
-&#x20;     ├── No → Stop
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── No → Stop
+      │
+      ▼
 Deterministic constraints satisfied?
-
-&#x20;     │
-
-&#x20;     ├── No → No Action
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── No → No Action
+      │
+      ▼
 Output internally consistent?
-
-&#x20;     │
-
-&#x20;     ├── No → Reject / Re-evaluate
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── No → Reject / Re-evaluate
+      │
+      ▼
 Authorized decision state
-
 ```
 
 This prevents fluent model output from being treated as sufficient evidence for action.
@@ -381,17 +313,13 @@ Missing information is represented explicitly.
 The system is designed to distinguish between:
 
 ```text
-
 "No valid action exists."
-
 ```
 
 and:
 
 ```text
-
 "There is not enough information to determine whether an action is valid."
-
 ```
 
 These are different system states.
@@ -427,23 +355,14 @@ Model outputs are constrained to defined system states rather than unrestricted 
 A generic object might conceptually resemble:
 
 ```json
-
 {
-
-&#x20; "decision_state": "DEFINED_STATE",
-
-&#x20; "confidence_state": "DEFINED_STATE",
-
-&#x20; "validation_status": "PASS_OR_FAIL",
-
-&#x20; "missing_data": \[],
-
-&#x20; "conflicts": \[],
-
-&#x20; "reasoning_summary": "Structured explanation"
-
+  "decision_state": "DEFINED_STATE",
+  "confidence_state": "DEFINED_STATE",
+  "validation_status": "PASS_OR_FAIL",
+  "missing_data": \[],
+  "conflicts": \[],
+  "reasoning_summary": "Structured explanation"
 }
-
 ```
 
 This schema is illustrative only.
@@ -497,27 +416,16 @@ Every consequential decision should be reconstructable at the system level.
 An audit record can conceptually contain:
 
 ```text
-
 Decision identifier
-
 Timestamp
-
 Normalized input state
-
 System version
-
 Model/configuration version
-
 Structured intermediate state
-
 Validation results
-
 Final system state
-
 Execution status
-
 Errors or missing information
-
 ```
 
 This supports:
@@ -593,21 +501,13 @@ can alter downstream behavior.
 The architecture therefore supports replaying known cases and comparing:
 
 ```text
-
 Previous system behavior
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Candidate system behavior
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Invariant comparison
-
 ```
 
 The goal is to detect unintended behavioral changes before they reach consequential execution.
@@ -619,21 +519,13 @@ The goal is to detect unintended behavioral changes before they reach consequent
 Decision generation and external execution are intentionally separate architectural concerns.
 
 ```text
-
 Decision system
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Authorized structured output
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Controlled execution boundary
-
 ```
 
 Keeping this boundary explicit allows automation to evolve without giving a reasoning model unrestricted control over external actions.
@@ -649,33 +541,19 @@ Sacbé is designed so that automation can be introduced by layer.
 Conceptually:
 
 ```text
-
 Human-operated workflow
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Structured AI-assisted workflow
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Automated data and orchestration
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Automated validation and logging
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Controlled external execution
-
 ```
 
 The objective is not maximum autonomy.
@@ -731,33 +609,19 @@ Model outputs require validation rather than trust.
 Different components of the system receive different levels of authority.
 
 ```text
-
 External inputs
-
 Model-generated reasoning
-
 Model-generated structured output
-
-&#x20;             │
-
-&#x20;             ▼
-
-&#x20;          Validation
-
-&#x20;             │
-
-&#x20;             ▼
-
+              │
+              ▼
+           Validation
+              │
+              ▼
 Schema enforcement
-
 Deterministic controls
-
 Authorization gates
-
 Execution safeguards
-
 Audit records
-
 ```
 
 This does not imply deterministic software is infallible.
@@ -857,33 +721,19 @@ A mature implementation of this architecture would require controls such as:
 The architecture can be summarized as:
 
 ```text
-
 Observe
-
-&#x20;  ↓
-
+   ↓
 Structure
-
-&#x20;  ↓
-
+   ↓
 Interpret
-
-&#x20;  ↓
-
+   ↓
 Validate
-
-&#x20;  ↓
-
+   ↓
 Authorize
-
-&#x20;  ↓
-
+   ↓
 Record
-
-&#x20;  ↓
-
+   ↓
 Execute through a controlled boundary
-
 ```
 
 AI participates primarily in **interpretation and contextual reasoning**.

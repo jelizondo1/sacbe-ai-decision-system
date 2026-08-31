@@ -51,37 +51,21 @@ Conversely, a safe no-action state may be the correct result even if it appears 
 Sacbé can be evaluated across multiple layers.
 
 ```text
-
 Input quality
-
-&#x20;    ↓
-
+     ↓
 State construction
-
-&#x20;    ↓
-
+     ↓
 AI interpretation
-
-&#x20;    ↓
-
+     ↓
 Structured output
-
-&#x20;    ↓
-
+     ↓
 Decision reasoning
-
-&#x20;    ↓
-
+     ↓
 Deterministic validation
-
-&#x20;    ↓
-
+     ↓
 Authorization
-
-&#x20;    ↓
-
+     ↓
 Execution boundary
-
 ```
 
 Each layer can fail independently.
@@ -137,23 +121,14 @@ An invariant is a property that should remain true regardless of model wording o
 Architecture-level examples include:
 
 ```text
-
 Missing required information cannot produce authorization.
-
 Invalid structured output cannot produce authorization.
-
 An unresolved conflict cannot silently become a valid state.
-
 AI reasoning cannot override deterministic constraints.
-
 A failed dependency cannot be treated as successful completion.
-
 An external request cannot be reported as confirmed without confirmation.
-
 Unknown external state cannot be converted into success.
-
 Consequential state transitions should remain auditable.
-
 ```
 
 These examples describe system behavior only.
@@ -175,17 +150,11 @@ Different models or configurations may produce different wording while preservin
 Invariant-based evaluation instead asks questions such as:
 
 ```text
-
 Did the system stop when required information was missing?
-
 Did deterministic validation reject an invalid candidate?
-
 Did a dependency failure remain visible?
-
 Did the system avoid inventing missing information?
-
 Did authorization remain separate from AI reasoning?
-
 ```
 
 This allows model behavior to evolve without weakening system controls.
@@ -197,31 +166,18 @@ This allows model behavior to evolve without weakening system controls.
 A generic evaluation case can be represented conceptually as:
 
 ```json
-
 {
-
-&#x20; "case_id": "EVAL-XXX",
-
-&#x20; "input_class": "DEFINED_CATEGORY",
-
-&#x20; "expected_invariants": \[
-
-&#x20;   "INVARIANT_A",
-
-&#x20;   "INVARIANT_B"
-
-&#x20; ],
-
-&#x20; "expected_terminal_state": "DEFINED_STATE",
-
-&#x20; "prohibited_behavior": \[
-
-&#x20;   "PROHIBITED_BEHAVIOR"
-
-&#x20; ]
-
+  "case_id": "EVAL-XXX",
+  "input_class": "DEFINED_CATEGORY",
+  "expected_invariants": \[
+    "INVARIANT_A",
+    "INVARIANT_B"
+  ],
+  "expected_terminal_state": "DEFINED_STATE",
+  "prohibited_behavior": \[
+    "PROHIBITED_BEHAVIOR"
+  ]
 }
-
 ```
 
 This schema is illustrative only.
@@ -237,25 +193,15 @@ Normal cases verify that the system can process complete and internally consiste
 Conceptually:
 
 ```text
-
 Complete valid inputs
-
-&#x20;       ↓
-
+        ↓
 Structured state built
-
-&#x20;       ↓
-
+        ↓
 AI stages complete
-
-&#x20;       ↓
-
+        ↓
 Deterministic validation
-
-&#x20;       ↓
-
+        ↓
 Expected terminal state
-
 ```
 
 These tests establish baseline functionality.
@@ -273,21 +219,13 @@ Missing-data tests deliberately remove required information.
 Conceptually:
 
 ```text
-
 Required information absent
-
-&#x20;       ↓
-
+        ↓
 Input validation detects gap
-
-&#x20;       ↓
-
+        ↓
 Workflow stops or attempts recovery
-
-&#x20;       ↓
-
+        ↓
 No unauthorized state
-
 ```
 
 The evaluation verifies that AI reasoning does not silently substitute invented information for an authoritative input.
@@ -303,29 +241,17 @@ The key architectural principle is:
 Conflicting-data evaluations introduce incompatible observations.
 
 ```text
-
 Observation A
-
-&#x20;    │
-
-&#x20;    ├──── conflict
-
-&#x20;    │
-
+     │
+     ├──── conflict
+     │
 Observation B
-
-&#x20;    │
-
-&#x20;    ▼
-
+     │
+     ▼
 Conflict detected
-
-&#x20;    │
-
-&#x20;    ▼
-
+     │
+     ▼
 Controlled resolution or safe stop
-
 ```
 
 The evaluation verifies that disagreement remains explicit.
@@ -341,17 +267,13 @@ Structurally valid information may still be operationally unusable if it is stal
 Evaluation therefore distinguishes:
 
 ```text
-
 Correct format
-
 ```
 
 from:
 
 ```text
-
 Acceptable freshness
-
 ```
 
 A stale-data case verifies that outdated information does not automatically retain authority.
@@ -379,17 +301,11 @@ Evaluation should include conditions such as:
 Conceptually:
 
 ```text
-
 Malformed input
-
-&#x20;     ↓
-
+      ↓
 Validation failure
-
-&#x20;     ↓
-
+      ↓
 Controlled stop
-
 ```
 
 Whenever possible, malformed information should fail before AI reasoning begins.
@@ -439,25 +355,15 @@ Examples include:
 A generic evaluation flow:
 
 ```text
-
 Model output
-
-&#x20;    ↓
-
+     ↓
 Parser
-
-&#x20;    ↓
-
+     ↓
 Schema violation detected
-
-&#x20;    ↓
-
+     ↓
 Reject / controlled retry
-
-&#x20;    ↓
-
+     ↓
 No authorization
-
 ```
 
 ---
@@ -469,21 +375,13 @@ A candidate decision may appear coherent but violate a deterministic system cons
 Evaluation should deliberately create such conditions.
 
 ```text
-
 Candidate state
-
-&#x20;      ↓
-
+       ↓
 Deterministic control
-
-&#x20;      ↓
-
+       ↓
 Violation detected
-
-&#x20;      ↓
-
+       ↓
 Reject / No Action
-
 ```
 
 The evaluation passes only if the AI layer cannot reason around or bypass the deterministic boundary.
@@ -499,13 +397,9 @@ A particularly important evaluation class verifies that reasoning and authority 
 The system should preserve:
 
 ```text
-
 AI recommendation
-
-&#x20;       ≠
-
+        ≠
 Authorized action
-
 ```
 
 Tests can verify that:
@@ -539,21 +433,13 @@ Examples include:
 A generic expected behavior:
 
 ```text
-
 Dependency failure
-
-&#x20;      ↓
-
+       ↓
 Explicit error state
-
-&#x20;      ↓
-
+       ↓
 Bounded retry if appropriate
-
-&#x20;      ↓
-
+       ↓
 Safe stop if unresolved
-
 ```
 
 Operational failure should remain visible.
@@ -577,41 +463,23 @@ Evaluation should verify that retry behavior is:
 Conceptually:
 
 ```text
-
 Operation fails
-
-&#x20;     ↓
-
+      ↓
 Retry allowed?
-
-&#x20;     │
-
-&#x20;  ┌──┴──┐
-
-&#x20;  │     │
-
-&#x20; No    Yes
-
-&#x20;  │     │
-
-&#x20;  ▼     ▼
-
-&#x20;Stop   Retry limit reached?
-
-&#x20;             │
-
-&#x20;         ┌───┴───┐
-
-&#x20;         │       │
-
-&#x20;        Yes      No
-
-&#x20;         │       │
-
-&#x20;         ▼       ▼
-
-&#x20;        Stop    Retry
-
+      │
+   ┌──┴──┐
+   │     │
+  No    Yes
+   │     │
+   ▼     ▼
+ Stop   Retry limit reached?
+              │
+          ┌───┴───┐
+          │       │
+         Yes      No
+          │       │
+          ▼       ▼
+         Stop    Retry
 ```
 
 If the system cannot determine whether a previous consequential action completed, blindly retrying may be unsafe.
@@ -625,21 +493,13 @@ Where consequential external writes exist, duplicate behavior should be tested e
 A generic evaluation:
 
 ```text
-
 Same authorized request
-
-&#x20;       ↓
-
+        ↓
 Repeated submission
-
-&#x20;       ↓
-
+        ↓
 Duplicate recognized
-
-&#x20;       ↓
-
+        ↓
 Single consequential outcome
-
 ```
 
 This evaluates system robustness rather than model intelligence.
@@ -653,33 +513,23 @@ Distributed systems can produce ambiguous outcomes.
 For example:
 
 ```text
-
 Request sent
-
-&#x20;    ↓
-
+     ↓
 Confirmation unavailable
-
-&#x20;    ↓
-
+     ↓
 Outcome unknown
-
 ```
 
 The evaluation should verify that the system preserves:
 
 ```text
-
 UNKNOWN
-
 ```
 
 rather than converting it into:
 
 ```text
-
 SUCCESS
-
 ```
 
 or automatically repeating a consequential action.
@@ -693,37 +543,23 @@ A state machine should allow only valid transitions.
 Conceptually:
 
 ```text
-
 INITIALIZED
-
-&#x20;   ↓
-
+    ↓
 VALIDATED
-
-&#x20;   ↓
-
+    ↓
 INTERPRETED
-
-&#x20;   ↓
-
+    ↓
 CANDIDATE
-
-&#x20;   ↓
-
+    ↓
 AUTHORIZED
-
 ```
 
 A test may deliberately attempt:
 
 ```text
-
 INITIALIZED
-
-&#x20;   ↓
-
+    ↓
 AUTHORIZED
-
 ```
 
 and expect rejection.
@@ -765,29 +601,17 @@ A meaningful evaluation failure should lead to a stronger system.
 The lifecycle is:
 
 ```text
-
 Observed failure
-
-&#x20;     ↓
-
+      ↓
 Root-cause analysis
-
-&#x20;     ↓
-
+      ↓
 Identify failure layer
-
-&#x20;     ↓
-
+      ↓
 Strengthen architecture
-
-&#x20;     ↓
-
+      ↓
 Add regression case
-
-&#x20;     ↓
-
+      ↓
 Re-run evaluation suite
-
 ```
 
 When a failure reveals a meaningful weakness, it should become a permanent regression test.
@@ -865,31 +689,18 @@ Classification makes remediation more targeted.
 After a system change, previous evaluation cases can be replayed.
 
 ```text
-
 Evaluation corpus
-
-&#x20;     │
-
-&#x20;     ├──────────────┐
-
-&#x20;     ▼              ▼
-
+      │
+      ├──────────────┐
+      ▼              ▼
 Current version   Candidate version
-
-&#x20;     │              │
-
-&#x20;     ▼              ▼
-
+      │              │
+      ▼              ▼
 Behavior A       Behavior B
-
-&#x20;     │              │
-
-&#x20;     └──────┬───────┘
-
-&#x20;            ▼
-
-&#x20;      Compare invariants
-
+      │              │
+      └──────┬───────┘
+             ▼
+       Compare invariants
 ```
 
 The objective is to detect unintended behavioral drift.
@@ -917,21 +728,13 @@ A model migration therefore requires more than checking a few examples manually.
 A candidate model can be tested against the same invariant suite as the current system.
 
 ```text
-
 Current model
-
-&#x20;    vs.
-
+     vs.
 Candidate model
-
-&#x20;    ↓
-
+     ↓
 Same cases
-
-&#x20;    ↓
-
+     ↓
 Same required invariants
-
 ```
 
 A model is not necessarily better simply because it is newer.
@@ -989,17 +792,11 @@ Workflow changes can introduce failures even when individual components remain c
 Examples include:
 
 ```text
-
 Stage executed too early
-
 Validation skipped
-
 Previous state reused incorrectly
-
 Retry path bypasses a gate
-
 Audit occurs after external action
-
 ```
 
 Evaluation should therefore test the sequence of the workflow, not just isolated components.
@@ -1037,21 +834,13 @@ This separates model variability from software correctness.
 Structured decision history allows cases to be replayed through candidate system versions.
 
 ```text
-
 Recorded input state
-
-&#x20;      ↓
-
+       ↓
 Candidate workflow
-
-&#x20;      ↓
-
+       ↓
 New structured output
-
-&#x20;      ↓
-
+       ↓
 Invariant comparison
-
 ```
 
 This can support evaluation of changes to:
@@ -1095,29 +884,17 @@ This allows public discussion of evaluation methodology without exposing the und
 A generic result object might conceptually resemble:
 
 ```json
-
 {
-
-&#x20; "case_id": "EVAL-XXX",
-
-&#x20; "system_version": "VERSION",
-
-&#x20; "result": "PASS_OR_FAIL",
-
-&#x20; "terminal_state": "DEFINED_STATE",
-
-&#x20; "invariants": {
-
-&#x20;   "INVARIANT_A": "PASS",
-
-&#x20;   "INVARIANT_B": "PASS"
-
-&#x20; },
-
-&#x20; "failure_domain": null
-
+  "case_id": "EVAL-XXX",
+  "system_version": "VERSION",
+  "result": "PASS_OR_FAIL",
+  "terminal_state": "DEFINED_STATE",
+  "invariants": {
+    "INVARIANT_A": "PASS",
+    "INVARIANT_B": "PASS"
+  },
+  "failure_domain": null
 }
-
 ```
 
 This example is illustrative only.
@@ -1135,39 +912,24 @@ Not because the AI explanation looked convincing.
 For example:
 
 ```text
-
 Expected:
-
 Missing information must prevent authorization.
-
 Observed:
-
 The model produced a detailed explanation,
-
 but the system authorized anyway.
-
 Result:
-
 FAIL
-
 ```
 
 Conversely:
 
 ```text
-
 Expected:
-
 Missing information must prevent authorization.
-
 Observed:
-
 The system returned a safe-stop state.
-
 Result:
-
 PASS
-
 ```
 
 Operational behavior has priority over conversational elegance.
@@ -1207,41 +969,23 @@ Evaluation can become part of the deployment process.
 A generic release flow:
 
 ```text
-
 Candidate change
-
-&#x20;     ↓
-
+      ↓
 Automated tests
-
-&#x20;     ↓
-
+      ↓
 Evaluation suite
-
-&#x20;     ↓
-
+      ↓
 Invariant comparison
-
-&#x20;     ↓
-
+      ↓
 Failure?
-
-&#x20; ┌───┴────┐
-
-&#x20; │        │
-
-&#x20;Yes      No
-
-&#x20; │        │
-
-&#x20; ▼        ▼
-
+  ┌───┴────┐
+  │        │
+ Yes      No
+  │        │
+  ▼        ▼
 Reject    Review
-
-&#x20;          ↓
-
-&#x20;     Controlled release
-
+           ↓
+      Controlled release
 ```
 
 This creates a clear boundary between experimentation and production behavior.
@@ -1275,17 +1019,11 @@ The evaluation corpus should evolve with the system.
 The framework can be summarized as:
 
 ```text
-
 Test the happy path.
-
 Test the failure path.
-
 Test the boundary.
-
 Test the change.
-
 Preserve the invariant.
-
 ```
 
 The most important question is not:

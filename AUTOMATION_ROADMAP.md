@@ -41,33 +41,19 @@ Many components of an AI-assisted decision workflow can be automated safely befo
 Examples include:
 
 ```text
-
 Data collection
-
-&#x20;     ↓
-
+      ↓
 Normalization
-
-&#x20;     ↓
-
+      ↓
 State construction
-
-&#x20;     ↓
-
+      ↓
 Model orchestration
-
-&#x20;     ↓
-
+      ↓
 Output validation
-
-&#x20;     ↓
-
+      ↓
 Logging
-
-&#x20;     ↓
-
+      ↓
 Evaluation
-
 ```
 
 Each layer can mature independently.
@@ -113,29 +99,17 @@ before additional authority is introduced.
 Sacbé's automation path can be represented conceptually as four stages.
 
 ```text
-
 Stage 1
-
 AI-Assisted Human Workflow
-
-&#x20;       ↓
-
+        ↓
 Stage 2
-
 Structured Decision Workflow
-
-&#x20;       ↓
-
+        ↓
 Stage 3
-
 Automated Decision Operations
-
-&#x20;       ↓
-
+        ↓
 Stage 4
-
 Controlled External Execution
-
 ```
 
 These stages describe architectural maturity rather than a fixed development timeline.
@@ -149,29 +123,17 @@ Advancement depends on system reliability and control quality.
 At the earliest stage, humans remain responsible for many operational steps.
 
 ```text
-
 Human gathers information
-
-&#x20;       ↓
-
+        ↓
 Human structures context
-
-&#x20;       ↓
-
+        ↓
 AI assists interpretation
-
-&#x20;       ↓
-
+        ↓
 Human reviews output
-
-&#x20;       ↓
-
+        ↓
 Human applies controls
-
-&#x20;       ↓
-
+        ↓
 Human executes externally
-
 ```
 
 AI primarily functions as a reasoning assistant.
@@ -221,37 +183,21 @@ It is to understand the workflow before encoding it.
 The next maturity stage converts informal steps into explicit system components.
 
 ```text
-
 Structured inputs
-
-&#x20;      ↓
-
+       ↓
 Defined schema
-
-&#x20;      ↓
-
+       ↓
 AI interpretation
-
-&#x20;      ↓
-
+       ↓
 Structured intermediate state
-
-&#x20;      ↓
-
+       ↓
 AI-assisted reasoning
-
-&#x20;      ↓
-
+       ↓
 Deterministic validation
-
-&#x20;      ↓
-
+       ↓
 Structured terminal state
-
-&#x20;      ↓
-
+       ↓
 Human-controlled execution
-
 ```
 
 The most important change at this stage is not autonomy.
@@ -295,37 +241,21 @@ Once the workflow is sufficiently structured, routine operational steps can be a
 Conceptually:
 
 ```text
-
 Automated data ingestion
-
-&#x20;        ↓
-
+         ↓
 Automated normalization
-
-&#x20;        ↓
-
+         ↓
 Structured state construction
-
-&#x20;        ↓
-
+         ↓
 Automated AI orchestration
-
-&#x20;        ↓
-
+         ↓
 Deterministic validation
-
-&#x20;        ↓
-
+         ↓
 Structured decision output
-
-&#x20;        ↓
-
+         ↓
 Automated logging
-
-&#x20;        ↓
-
+         ↓
 Human-controlled execution
-
 ```
 
 At this stage, the analytical workflow can operate with significantly less manual transfer of information.
@@ -357,25 +287,15 @@ Potential responsibilities include:
 Conceptually:
 
 ```text
-
 External sources
-
-&#x20;     ↓
-
+      ↓
 Collectors
-
-&#x20;     ↓
-
+      ↓
 Normalization
-
-&#x20;     ↓
-
+      ↓
 Quality checks
-
-&#x20;     ↓
-
+      ↓
 Structured input state
-
 ```
 
 The actual Sacbé data sources and proprietary input definitions are intentionally excluded.
@@ -393,29 +313,17 @@ Software requires that condition to be represented explicitly.
 Conceptually:
 
 ```text
-
 Observation received
-
-&#x20;      ↓
-
+       ↓
 Timestamp valid?
-
-&#x20;      ↓
-
+       ↓
 Fresh enough?
-
-&#x20;  ┌───┴────┐
-
-&#x20;  │        │
-
-&#x20; No       Yes
-
-&#x20;  │        │
-
-&#x20;  ▼        ▼
-
+   ┌───┴────┐
+   │        │
+  No       Yes
+   │        │
+   ▼        ▼
 Reject    Continue
-
 ```
 
 Correct formatting alone does not guarantee that data remains operationally valid.
@@ -429,19 +337,12 @@ Automated ingestion can assign explicit quality states rather than silently acce
 Generic examples include:
 
 ```text
-
 VALID
-
 MISSING
-
 STALE
-
 MALFORMED
-
 CONFLICTING
-
 UNAVAILABLE
-
 ```
 
 These labels are illustrative only.
@@ -455,21 +356,13 @@ They do not represent Sacbé's private production state model.
 Once information has been normalized, the system can construct the model-facing state automatically.
 
 ```text
-
 Normalized observations
-
-&#x20;         ↓
-
+          ↓
 State builder
-
-&#x20;         ↓
-
+          ↓
 Required-field validation
-
-&#x20;         ↓
-
+          ↓
 Structured input object
-
 ```
 
 This reduces:
@@ -523,33 +416,19 @@ An orchestration layer can manage:
 Conceptually:
 
 ```text
-
 Structured State A
-
-&#x20;      ↓
-
+       ↓
 AI Stage
-
-&#x20;      ↓
-
+       ↓
 Validate output
-
-&#x20;      ↓
-
+       ↓
 Structured State B
-
-&#x20;      ↓
-
+       ↓
 Next AI Stage
-
-&#x20;      ↓
-
+       ↓
 Validate again
-
-&#x20;      ↓
-
+       ↓
 Candidate decision state
-
 ```
 
 The orchestration layer controls workflow progression.
@@ -565,39 +444,22 @@ Automation should not introduce unlimited retry loops.
 A generic retry policy can look like:
 
 ```text
-
 Operation fails
-
-&#x20;     ↓
-
+      ↓
 Recoverable?
-
-&#x20;  ┌──┴───┐
-
-&#x20;  │      │
-
-&#x20; No     Yes
-
-&#x20;  │      │
-
-&#x20;  ▼      ▼
-
-&#x20;Stop   Retry limit reached?
-
-&#x20;            │
-
-&#x20;       ┌────┴────┐
-
-&#x20;       │         │
-
-&#x20;      Yes       No
-
-&#x20;       │         │
-
-&#x20;       ▼         ▼
-
-&#x20;      Stop      Retry
-
+   ┌──┴───┐
+   │      │
+  No     Yes
+   │      │
+   ▼      ▼
+ Stop   Retry limit reached?
+             │
+        ┌────┴────┐
+        │         │
+       Yes       No
+        │         │
+        ▼         ▼
+       Stop      Retry
 ```
 
 Retries should remain:
@@ -619,29 +481,17 @@ Every model response can pass through automated validation before being accepted
 Conceptually:
 
 ```text
-
 Model response
-
-&#x20;     ↓
-
+      ↓
 Parse
-
-&#x20;     ↓
-
+      ↓
 Schema validation
-
-&#x20;     ↓
-
+      ↓
 Semantic consistency checks
-
-&#x20;     ↓
-
+      ↓
 State-transition validation
-
-&#x20;     ↓
-
+      ↓
 Deterministic controls
-
 ```
 
 A successful model call is not equivalent to a valid system output.
@@ -657,25 +507,15 @@ These controls can be evaluated automatically whenever a candidate decision is p
 Conceptually:
 
 ```text
-
 Candidate state
-
-&#x20;     ↓
-
+      ↓
 Constraint checks
-
-&#x20;     ↓
-
+      ↓
 State consistency
-
-&#x20;     ↓
-
+      ↓
 Authorization conditions
-
-&#x20;     ↓
-
+      ↓
 Eligible or rejected
-
 ```
 
 The actual Sacbé constraints are proprietary.
@@ -691,31 +531,18 @@ A mature automated workflow should stop automatically when required conditions a
 Examples include:
 
 ```text
-
 Required information unavailable
-
-&#x20;     → Stop
-
+      → Stop
 Data invalid
-
-&#x20;     → Stop
-
+      → Stop
 Model output malformed
-
-&#x20;     → Stop
-
+      → Stop
 Conflict unresolved
-
-&#x20;     → Stop
-
+      → Stop
 Deterministic validation failed
-
-&#x20;     → Stop
-
+      → Stop
 Required dependency unavailable
-
-&#x20;     → Stop
-
+      → Stop
 ```
 
 Automation should make stopping more reliable, not less.
@@ -731,29 +558,17 @@ Every workflow run can generate a structured audit record automatically.
 A conceptual record might include:
 
 ```text
-
 Decision identifier
-
 Timestamp
-
 Input-state version
-
 Data-quality status
-
 System version
-
 Model/configuration version
-
 Intermediate state
-
 Validation results
-
 Terminal state
-
 Execution status
-
 Error state
-
 ```
 
 This turns operational history into a system asset.
@@ -767,25 +582,15 @@ Evaluation can become part of the automated development and release workflow.
 Conceptually:
 
 ```text
-
 Proposed system change
-
-&#x20;       ↓
-
+        ↓
 Automated software tests
-
-&#x20;       ↓
-
+        ↓
 Evaluation corpus replay
-
-&#x20;       ↓
-
+        ↓
 Invariant comparison
-
-&#x20;       ↓
-
+        ↓
 Regression report
-
 ```
 
 This creates a repeatable release process rather than relying on subjective inspection.
@@ -867,17 +672,13 @@ Not every system outcome requires human attention.
 A mature implementation should distinguish between:
 
 ```text
-
 Expected no-action state
-
 ```
 
 and:
 
 ```text
-
 Operational incident
-
 ```
 
 Potential alert conditions might include:
@@ -961,35 +762,20 @@ Human involvement should be represented as part of the workflow rather than as a
 Conceptually:
 
 ```text
-
 Automated workflow
-
-&#x20;      ↓
-
+       ↓
 Can system resolve safely?
-
-&#x20;      │
-
-&#x20; ┌────┴────┐
-
-&#x20; │         │
-
-&#x20;Yes       No
-
-&#x20; │         │
-
-&#x20; ▼         ▼
-
+       │
+  ┌────┴────┐
+  │         │
+ Yes       No
+  │         │
+  ▼         ▼
 Continue   Review state
-
-&#x20;               ↓
-
-&#x20;          Human assessment
-
-&#x20;               ↓
-
-&#x20;         Structured outcome
-
+                ↓
+           Human assessment
+                ↓
+          Structured outcome
 ```
 
 This preserves auditability and prevents human intervention from becoming an untracked bypass.
@@ -1003,37 +789,21 @@ External execution is the highest-authority automation layer.
 Conceptually:
 
 ```text
-
 Automated inputs
-
-&#x20;      ↓
-
+       ↓
 Automated reasoning
-
-&#x20;      ↓
-
+       ↓
 Deterministic validation
-
-&#x20;      ↓
-
+       ↓
 Authorized structured state
-
-&#x20;      ↓
-
+       ↓
 Execution safety layer
-
-&#x20;      ↓
-
+       ↓
 External action
-
-&#x20;      ↓
-
+       ↓
 Confirmation
-
-&#x20;      ↓
-
+       ↓
 Audit
-
 ```
 
 Only states that have passed all required upstream gates should reach the execution layer.
@@ -1047,21 +817,13 @@ External systems should be separated from AI reasoning through a controlled exec
 Conceptually:
 
 ```text
-
 Decision system
-
-&#x20;     ↓
-
+      ↓
 Authorized structured instruction
-
-&#x20;     ↓
-
+      ↓
 Execution adapter
-
-&#x20;     ↓
-
+      ↓
 External system
-
 ```
 
 The adapter can enforce:
@@ -1091,23 +853,14 @@ Each component should receive only the authority necessary for its function.
 Conceptually:
 
 ```text
-
 Data ingestion
-
 → information access
-
 AI reasoning
-
 → interpretation
-
 Validation layer
-
 → eligibility / authorization checks
-
 Execution adapter
-
 → tightly constrained external authority
-
 ```
 
 The AI reasoning component does not require unrestricted direct access to external execution.
@@ -1121,29 +874,17 @@ Submitting an external action is not equivalent to confirming completion.
 Conceptually:
 
 ```text
-
 Authorized request
-
-&#x20;      ↓
-
+       ↓
 Submitted
-
-&#x20;      ↓
-
+       ↓
 Confirmation received?
-
-&#x20;  ┌───┴────┐
-
-&#x20;  │        │
-
-&#x20; Yes      No
-
-&#x20;  │        │
-
-&#x20;  ▼        ▼
-
+   ┌───┴────┐
+   │        │
+  Yes      No
+   │        │
+   ▼        ▼
 Confirmed  UNKNOWN
-
 ```
 
 The system should preserve uncertainty when confirmation is unavailable.
@@ -1159,33 +900,19 @@ Retries, process restarts, or network failures should not automatically produce 
 Conceptually:
 
 ```text
-
 Execution request
-
-&#x20;      ↓
-
+       ↓
 Unique request identifier
-
-&#x20;      ↓
-
+       ↓
 Already processed?
-
-&#x20;  ┌───┴────┐
-
-&#x20;  │        │
-
-&#x20;Yes       No
-
-&#x20;  │        │
-
-&#x20;  ▼        ▼
-
+   ┌───┴────┐
+   │        │
+ Yes       No
+   │        │
+   ▼        ▼
 Return     Process
-
 existing   once
-
 state
-
 ```
 
 This is a general system-design principle.
@@ -1201,29 +928,17 @@ A mature automated system should support disabling external action without neces
 Conceptually:
 
 ```text
-
 Data + reasoning + validation
-
-&#x20;            ↓
-
-&#x20;     Authorized state
-
-&#x20;            ↓
-
-&#x20;     Execution enabled?
-
-&#x20;       ┌────┴────┐
-
-&#x20;       │         │
-
-&#x20;      No        Yes
-
-&#x20;       │         │
-
-&#x20;       ▼         ▼
-
-&#x20;    Log only   Execute
-
+             ↓
+      Authorized state
+             ↓
+      Execution enabled?
+        ┌────┴────┐
+        │         │
+       No        Yes
+        │         │
+        ▼         ▼
+     Log only   Execute
 ```
 
 This separates decision-system availability from execution authority.
@@ -1237,21 +952,13 @@ A system may remain useful even when one component is unavailable.
 For example:
 
 ```text
-
 Automated execution unavailable
-
-&#x20;         ↓
-
+          ↓
 Decision workflow remains active
-
-&#x20;         ↓
-
+          ↓
 Structured output produced
-
-&#x20;         ↓
-
+          ↓
 Human-controlled external action
-
 ```
 
 Degraded operation can preserve functionality without weakening safeguards.
@@ -1265,21 +972,13 @@ Automation increases the importance of controlled rollback.
 A generic response to a bad release might be:
 
 ```text
-
 New version deployed
-
-&#x20;       ↓
-
+        ↓
 Regression detected
-
-&#x20;       ↓
-
+        ↓
 Execution disabled if necessary
-
-&#x20;       ↓
-
+        ↓
 Previous stable configuration restored
-
 ```
 
 Relevant versioned components can include:
@@ -1301,37 +1000,21 @@ Relevant versioned components can include:
 A generic release workflow can look like:
 
 ```text
-
 Proposed change
-
-&#x20;     ↓
-
+      ↓
 Isolated testing
-
-&#x20;     ↓
-
+      ↓
 Automated software tests
-
-&#x20;     ↓
-
+      ↓
 Evaluation replay
-
-&#x20;     ↓
-
+      ↓
 Invariant checks
-
-&#x20;     ↓
-
+      ↓
 Review
-
-&#x20;     ↓
-
+      ↓
 Controlled deployment
-
-&#x20;     ↓
-
+      ↓
 Monitoring
-
 ```
 
 Automation should increase release discipline rather than reduce it.
@@ -1345,17 +1028,11 @@ A production-grade architecture should separate environments.
 Conceptually:
 
 ```text
-
 Development
-
-&#x20;    ↓
-
+     ↓
 Evaluation / Test
-
-&#x20;    ↓
-
+     ↓
 Controlled Production
-
 ```
 
 Experimental changes should not move directly into consequential external execution.
@@ -1389,23 +1066,14 @@ Different failure domains should remain distinguishable.
 For example:
 
 ```text
-
 Model provider failure
-
 ≠ permission to invent a decision
-
 Logging failure
-
 ≠ evidence of successful completion
-
 Execution dependency failure
-
 ≠ successful execution
-
 Monitoring failure
-
 ≠ confirmation that the workflow succeeded
-
 ```
 
 Each failure should produce an explicit system state.
@@ -1419,27 +1087,16 @@ Recovery behavior depends on the failure type.
 Generic examples include:
 
 ```text
-
 Temporary dependency failure
-
 → controlled retry
-
 Malformed model output
-
 → bounded re-evaluation
-
 Stale information
-
 → reacquire data
-
 Unknown external state
-
 → investigate before retry
-
 Regression after release
-
 → rollback
-
 ```
 
 Recovery should never silently weaken an authorization boundary.
@@ -1453,45 +1110,27 @@ Not all automation creates equal value.
 A useful prioritization principle is:
 
 ```text
-
 High repetition
-
 \+
-
 Low ambiguity
-
 \+
-
 Clear validation
-
 \+
-
 Low external authority
-
 =
-
 Earlier automation candidate
-
 ```
 
 By contrast:
 
 ```text
-
 High consequence
-
 \+
-
 Ambiguous state
-
 \+
-
 Weak confirmation
-
 =
-
 Later automation candidate
-
 ```
 
 This encourages automation to progress according to controllability rather than novelty.
@@ -1533,23 +1172,14 @@ AI is most valuable where contextual interpretation would otherwise be brittle o
 Conceptually:
 
 ```text
-
 Deterministic software
-
 → exact constraints
-
 AI
-
 → contextual interpretation
-
 Orchestration
-
 → controlled sequencing
-
 Evaluation
-
 → behavioral assurance
-
 ```
 
 The architecture uses different components for different problem types rather than expecting AI to handle every responsibility.
@@ -1561,95 +1191,52 @@ The architecture uses different components for different problem types rather th
 At maturity, the architecture can conceptually resemble:
 
 ```text
-
 ┌─────────────────────────────┐
-
 │      External Data Sources  │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Automated Ingestion Layer   │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
-│ Validation \& Normalization  │
-
+│ Validation & Normalization  │
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Structured State Layer      │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ AI Orchestration Layer      │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Deterministic Controls      │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Authorization Boundary      │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Audit / Monitoring Layer    │
-
 └──────────────┬──────────────┘
-
-&#x20;              ▼
-
+               ▼
 ┌─────────────────────────────┐
-
 │ Controlled Execution Layer  │
-
 └─────────────────────────────┘
-
 ```
 
 Supporting the full workflow:
 
 ```text
-
 Versioning
-
 Evaluation
-
 Regression testing
-
 Observability
-
 Security
-
 Rollback
-
 ```
 
 ---
@@ -1661,23 +1248,14 @@ Greater automation does not change Sacbé's central architectural principles.
 The system should continue to preserve:
 
 ```text
-
 Structured inputs
-
 Explicit state
-
 AI / authority separation
-
 Deterministic controls
-
 Safe-stop behavior
-
 Auditability
-
 Evaluation before release
-
 Controlled execution
-
 ```
 
 Automation changes who performs a step.

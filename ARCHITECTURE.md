@@ -17,161 +17,83 @@ The underlying trading methodology and private implementation remain proprietary
 ## Architecture at a Glance
 
 ```text
-
 ┌──────────────────────────────┐
-
 │    External Market Data      │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
-│  Ingestion \& Normalization   │
-
+│  Ingestion & Normalization   │
 │                              │
-
 │ • collect required inputs    │
-
 │ • normalize representations  │
-
 │ • validate integrity         │
-
 │ • identify data issues       │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │    Structured Input State    │
-
 │                              │
-
 │ Explicit machine-readable    │
-
 │ representation of context    │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │   AI Interpretation Layer    │
-
 │                              │
-
 │ • synthesize observations    │
-
 │ • identify ambiguity         │
-
 │ • recognize conflicts        │
-
 │ • produce structured output  │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │ Structured Intermediate State│
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │   Decision Reasoning Layer   │
-
 │                              │
-
 │ AI-assisted reasoning within │
-
 │ a bounded system context     │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │  Deterministic Validation    │
-
 │                              │
-
 │ • schema checks              │
-
 │ • required-data checks       │
-
 │ • hard system constraints    │
-
 │ • authorization gates        │
-
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;       ┌──────┴──────┐
-
-&#x20;       │             │
-
-&#x20;       ▼             ▼
-
-&#x20;  Validation       Validation
-
-&#x20;    passes           fails
-
-&#x20;       │             │
-
-&#x20;       ▼             ▼
-
+               │
+        ┌──────┴──────┐
+        │             │
+        ▼             ▼
+   Validation       Validation
+     passes           fails
+        │             │
+        ▼             ▼
 ┌──────────────┐  ┌──────────────┐
-
 │ Structured   │  │ Safe Stop /  │
-
 │ Decision     │  │ No Action    │
-
 └──────┬───────┘  └──────┬───────┘
-
-&#x20;      │                  │
-
-&#x20;      └────────┬─────────┘
-
-&#x20;               ▼
-
+       │                  │
+       └────────┬─────────┘
+                ▼
 ┌──────────────────────────────┐
-
-│      Audit \& State Log       │
-
+│      Audit & State Log       │
 └──────────────┬───────────────┘
-
-&#x20;              │
-
-&#x20;              ▼
-
+               │
+               ▼
 ┌──────────────────────────────┐
-
 │ Controlled Execution Boundary│
-
 └──────────────────────────────┘
-
 ```
 
 This diagram is intentionally abstract.
@@ -229,33 +151,19 @@ Its responsibilities may include:
 Conceptually:
 
 ```text
-
 External observation
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Normalization
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Integrity checks
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Data-quality assessment
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Structured representation
-
 ```
 
 The objective is to prevent downstream reasoning from depending on formatting differences, implicit assumptions, or incomplete context.
@@ -271,29 +179,17 @@ Rather than presenting a language model with loosely organized information, Sacb
 An abstract example might resemble:
 
 ```json
-
 {
-
-&#x20; "observation_time": "TIMESTAMP",
-
-&#x20; "data_status": "VALID",
-
-&#x20; "context": {
-
-&#x20;   "state_a": "DEFINED",
-
-&#x20;   "state_b": "DEFINED",
-
-&#x20;   "state_c": "DEFINED"
-
-&#x20; },
-
-&#x20; "missing_information": \[],
-
-&#x20; "conflicts": \[]
-
+  "observation_time": "TIMESTAMP",
+  "data_status": "VALID",
+  "context": {
+    "state_a": "DEFINED",
+    "state_b": "DEFINED",
+    "state_c": "DEFINED"
+  },
+  "missing_information": \[],
+  "conflicts": \[]
 }
-
 ```
 
 This is purely illustrative.
@@ -327,37 +223,25 @@ Potential responsibilities include:
 Conceptually:
 
 ```text
-
 Structured observations
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 AI interpretation
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Structured context state
-
 ```
 
 This creates separation between:
 
 ```text
-
 What the system observes
-
 ```
 
 and:
 
 ```text
-
 How the system interprets the current context
-
 ```
 
 ---
@@ -371,19 +255,12 @@ Instead, relevant conclusions are represented as structured state.
 An abstract example:
 
 ```json
-
 {
-
-&#x20; "context_status": "DEFINED",
-
-&#x20; "uncertainty_status": "DEFINED",
-
-&#x20; "conflict_detected": false,
-
-&#x20; "required_context_present": true
-
+  "context_status": "DEFINED",
+  "uncertainty_status": "DEFINED",
+  "conflict_detected": false,
+  "required_context_present": true
 }
-
 ```
 
 Again, this is illustrative only.
@@ -413,21 +290,13 @@ A subsequent AI-assisted stage evaluates the structured context against the curr
 Conceptually:
 
 ```text
-
 Structured context
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 AI-assisted reasoning
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Candidate decision state
-
 ```
 
 This layer may use AI where contextual interpretation would be difficult or brittle to express entirely through deterministic software.
@@ -443,13 +312,9 @@ It is not automatically authorized.
 One of the most important boundaries in the architecture is:
 
 ```text
-
 Model interpretation
-
-&#x20;       ≠
-
+        ≠
 System authorization
-
 ```
 
 A model may produce:
@@ -489,55 +354,30 @@ This layer can enforce categories of controls such as:
 Conceptually:
 
 ```text
-
 Candidate state
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Schema valid?
-
-&#x20;      │
-
-&#x20;      ├── No → Reject
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Reject
+       │
+       ▼
 Required information present?
-
-&#x20;      │
-
-&#x20;      ├── No → Stop
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Stop
+       │
+       ▼
 System constraints satisfied?
-
-&#x20;      │
-
-&#x20;      ├── No → No Action
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → No Action
+       │
+       ▼
 State internally consistent?
-
-&#x20;      │
-
-&#x20;      ├── No → Reject / Re-evaluate
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Reject / Re-evaluate
+       │
+       ▼
 Authorization eligible
-
 ```
 
 The actual constraints and authorization logic used by Sacbé are proprietary.
@@ -551,17 +391,11 @@ A controlled decision workflow benefits from explicit terminal states.
 A generic implementation could conceptually distinguish:
 
 ```text
-
 AUTHORIZED
-
 NO_ACTION
-
 INSUFFICIENT_DATA
-
 INVALID_STATE
-
 SYSTEM_ERROR
-
 ```
 
 These names are illustrative.
@@ -585,27 +419,16 @@ If the system cannot establish that required conditions are satisfied, it should
 Generic examples:
 
 ```text
-
 Missing required information
-
-&#x20;       → Safe Stop
-
+        → Safe Stop
 Invalid state
-
-&#x20;       → Safe Stop
-
+        → Safe Stop
 Unresolved conflict
-
-&#x20;       → Safe Stop
-
+        → Safe Stop
 Failed deterministic validation
-
-&#x20;       → Safe Stop
-
+        → Safe Stop
 Required dependency unavailable
-
-&#x20;       → Safe Stop
-
+        → Safe Stop
 ```
 
 ---
@@ -615,17 +438,13 @@ Required dependency unavailable
 The architecture distinguishes between:
 
 ```text
-
 "The conditions for action are not satisfied."
-
 ```
 
 and:
 
 ```text
-
 "The system cannot determine whether the conditions are satisfied."
-
 ```
 
 These are not equivalent.
@@ -645,41 +464,23 @@ Sacbé treats disagreement as an explicit condition rather than allowing AI to s
 Conceptually:
 
 ```text
-
 Observation A ────┐
-
-&#x20;                 │
-
-&#x20;                 ▼
-
-&#x20;              Conflict
-
-&#x20;                 ▲
-
-&#x20;                 │
-
+                  │
+                  ▼
+               Conflict
+                  ▲
+                  │
 Observation B ────┘
-
-&#x20;                 │
-
-&#x20;                 ▼
-
-&#x20;       Controlled handling
-
-&#x20;                 │
-
-&#x20;         ┌───────┴────────┐
-
-&#x20;         ▼                ▼
-
-&#x20;     Resolvable       Unresolved
-
-&#x20;         │                │
-
-&#x20;         ▼                ▼
-
-&#x20;      Continue         Safe Stop
-
+                  │
+                  ▼
+        Controlled handling
+                  │
+          ┌───────┴────────┐
+          ▼                ▼
+      Resolvable       Unresolved
+          │                │
+          ▼                ▼
+       Continue         Safe Stop
 ```
 
 Potential architectural mechanisms include:
@@ -721,45 +522,25 @@ Potential failures include:
 Conceptually:
 
 ```text
-
 Model response
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Parse
-
-&#x20;     │
-
-&#x20;     ├── Failure → Reject
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── Failure → Reject
+      │
+      ▼
 Schema validation
-
-&#x20;     │
-
-&#x20;     ├── Failure → Reject
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── Failure → Reject
+      │
+      ▼
 Semantic consistency
-
-&#x20;     │
-
-&#x20;     ├── Failure → Reject
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ├── Failure → Reject
+      │
+      ▼
 Deterministic validation
-
 ```
 
 A successful model call is not equivalent to a valid system decision.
@@ -775,37 +556,21 @@ Different boundaries require different checks.
 Conceptually:
 
 ```text
-
 External data
-
-&#x20;    ↓
-
+     ↓
 Input validation
-
 Structured state
-
-&#x20;    ↓
-
+     ↓
 Schema validation
-
 AI interpretation
-
-&#x20;    ↓
-
+     ↓
 Output validation
-
 Candidate decision
-
-&#x20;    ↓
-
+     ↓
 Deterministic validation
-
 Authorized output
-
-&#x20;    ↓
-
+     ↓
 Execution safeguards
-
 ```
 
 This reduces the risk that an error introduced in one stage silently propagates through the rest of the workflow.
@@ -819,27 +584,16 @@ Consequential workflows should be reconstructable at the system level.
 A decision record can conceptually contain:
 
 ```text
-
 Decision identifier
-
 Timestamp
-
 Input-state version
-
 Input-data status
-
 Model/configuration version
-
 Intermediate state
-
 Validation results
-
 Terminal state
-
 Execution status
-
 Error state
-
 ```
 
 This provides support for:
@@ -885,21 +639,13 @@ A mature architecture therefore versions more than application code.
 Conceptually:
 
 ```text
-
 Decision
-
-&#x20;├── Data version
-
-&#x20;├── Schema version
-
-&#x20;├── Model version
-
-&#x20;├── Configuration version
-
-&#x20;├── Control version
-
-&#x20;└── Application version
-
+ ├── Data version
+ ├── Schema version
+ ├── Model version
+ ├── Configuration version
+ ├── Control version
+ └── Application version
 ```
 
 This improves reproducibility and makes system migrations safer.
@@ -913,39 +659,22 @@ Sacbé is designed as a staged workflow rather than a single monolithic AI call.
 Conceptually:
 
 ```text
-
 Structured input
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Reasoning stage
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Validate output
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Structured state
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Next reasoning stage
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Validate again
-
 ```
 
 The orchestration layer determines:
@@ -1037,41 +766,23 @@ Evaluation is treated as a system capability.
 A generic evaluation flow can look like:
 
 ```text
-
 Historical or synthetic cases
-
-&#x20;           │
-
-&#x20;           ▼
-
-&#x20;       System replay
-
-&#x20;           │
-
-&#x20;           ▼
-
-&#x20;     Structured output
-
-&#x20;           │
-
-&#x20;           ▼
-
-&#x20;     Invariant checks
-
-&#x20;           │
-
-&#x20;      ┌────┴────┐
-
-&#x20;      ▼         ▼
-
-&#x20;    Pass      Failure
-
-&#x20;                │
-
-&#x20;                ▼
-
-&#x20;        Failure analysis
-
+            │
+            ▼
+        System replay
+            │
+            ▼
+      Structured output
+            │
+            ▼
+      Invariant checks
+            │
+       ┌────┴────┐
+       ▼         ▼
+     Pass      Failure
+                 │
+                 ▼
+         Failure analysis
 ```
 
 Relevant architectural evaluation categories include:
@@ -1107,31 +818,18 @@ A candidate version can therefore be evaluated against known system invariants.
 Conceptually:
 
 ```text
-
 Known evaluation case
-
-&#x20;        │
-
-&#x20;        ├───────────────┐
-
-&#x20;        ▼               ▼
-
-&#x20;  Current system     Candidate system
-
-&#x20;        │               │
-
-&#x20;        ▼               ▼
-
-&#x20;   Output A          Output B
-
-&#x20;        │               │
-
-&#x20;        └───────┬───────┘
-
-&#x20;                ▼
-
-&#x20;         Invariant comparison
-
+         │
+         ├───────────────┐
+         ▼               ▼
+   Current system     Candidate system
+         │               │
+         ▼               ▼
+    Output A          Output B
+         │               │
+         └───────┬───────┘
+                 ▼
+          Invariant comparison
 ```
 
 The key question is not simply:
@@ -1171,27 +869,16 @@ Human involvement is therefore part of the system design rather than an informal
 Decision generation and external execution are intentionally separate.
 
 ```text
-
 Decision workflow
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Authorized structured output
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Execution boundary
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 External action
-
 ```
 
 This boundary allows the analytical system to mature independently from execution automation.
@@ -1207,49 +894,31 @@ The private Sacbé execution implementation is intentionally excluded.
 A consequential system should distinguish:
 
 ```text
-
 Action requested
-
 ```
 
 from:
 
 ```text
-
 Action confirmed
-
 ```
 
 Conceptually:
 
 ```text
-
 Authorized request
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 External submission
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Confirmation received?
-
-&#x20;  ┌───┴────┐
-
-&#x20;  │        │
-
-&#x20; Yes      No
-
-&#x20;  │        │
-
-&#x20;  ▼        ▼
-
+   ┌───┴────┐
+   │        │
+  Yes      No
+   │        │
+   ▼        ▼
 Confirmed  Unknown
-
 ```
 
 An uncertain external state should remain uncertain until resolved.
@@ -1263,37 +932,21 @@ Where consequential external writes exist, repeated requests should not automati
 Conceptually:
 
 ```text
-
 Action request
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Unique request identifier
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Already processed?
-
-&#x20;  ┌──┴───┐
-
-&#x20;  │      │
-
-&#x20; Yes    No
-
-&#x20;  │      │
-
-&#x20;  ▼      ▼
-
+   ┌──┴───┐
+   │      │
+  Yes    No
+   │      │
+   ▼      ▼
 Return   Process
-
 prior    once
-
 state
-
 ```
 
 This helps protect against duplicate actions caused by:
@@ -1347,35 +1000,20 @@ Different components deserve different levels of trust and authority.
 Conceptually:
 
 ```text
-
 LOWER TRUST
-
 ────────────────────────────
-
 External inputs
-
 Model reasoning
-
 Model-generated structured output
-
-&#x20;           ↓
-
-VALIDATION \& CONTROL
-
+            ↓
+VALIDATION & CONTROL
 ────────────────────────────
-
 Schema enforcement
-
 Deterministic constraints
-
 State-transition validation
-
 Authorization gates
-
 Execution safeguards
-
 Audit records
-
 ```
 
 This does not mean deterministic software cannot contain bugs.
@@ -1391,97 +1029,57 @@ Sacbé's architecture supports automation by layer.
 ### Stage 1 — Human-operated AI assistance
 
 ```text
-
 Human gathers information
-
-&#x20;       ↓
-
+        ↓
 AI assists interpretation
-
-&#x20;       ↓
-
+        ↓
 Human reviews
-
-&#x20;       ↓
-
+        ↓
 Human executes
-
 ```
 
 ### Stage 2 — Structured workflow
 
 ```text
-
 Structured inputs
-
-&#x20;       ↓
-
+        ↓
 AI reasoning
-
-&#x20;       ↓
-
+        ↓
 Deterministic validation
-
-&#x20;       ↓
-
+        ↓
 Human execution
-
 ```
 
 ### Stage 3 — Automated operations
 
 ```text
-
 Automated ingestion
-
-&#x20;       ↓
-
+        ↓
 Automated state construction
-
-&#x20;       ↓
-
+        ↓
 AI orchestration
-
-&#x20;       ↓
-
+        ↓
 Deterministic validation
-
-&#x20;       ↓
-
+        ↓
 Structured decision delivery
-
-&#x20;       ↓
-
+        ↓
 Human-controlled execution
-
 ```
 
 ### Stage 4 — Controlled execution
 
 ```text
-
 Automated ingestion
-
-&#x20;       ↓
-
+        ↓
 AI orchestration
-
-&#x20;       ↓
-
+        ↓
 Validation gates
-
-&#x20;       ↓
-
+        ↓
 Authorization
-
-&#x20;       ↓
-
+        ↓
 Controlled external execution
-
-&#x20;       ↓
-
+        ↓
 Monitoring
-
 ```
 
 Progress toward greater automation depends on system reliability and control maturity, not simply on the desire for autonomy.
@@ -1523,33 +1121,19 @@ External execution should receive stronger safeguards than analytical components
 At its highest level, Sacbé can be represented as:
 
 ```text
-
 Observe
-
-&#x20;  ↓
-
+   ↓
 Structure
-
-&#x20;  ↓
-
+   ↓
 Interpret
-
-&#x20;  ↓
-
+   ↓
 Validate
-
-&#x20;  ↓
-
+   ↓
 Authorize
-
-&#x20;  ↓
-
+   ↓
 Record
-
-&#x20;  ↓
-
+   ↓
 Execute through a controlled boundary
-
 ```
 
 AI contributes contextual intelligence.

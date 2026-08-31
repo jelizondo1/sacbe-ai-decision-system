@@ -9,41 +9,23 @@ A model response does not directly become an actionable instruction.
 Instead, information moves through a sequence of structured states:
 
 ```text
-
 Input
-
-&#x20; ↓
-
+  ↓
 Validation
-
-&#x20; ↓
-
+  ↓
 Interpretation
-
-&#x20; ↓
-
+  ↓
 Structured State
-
-&#x20; ↓
-
+  ↓
 Decision Reasoning
-
-&#x20; ↓
-
+  ↓
 Deterministic Validation
-
-&#x20; ↓
-
+  ↓
 Authorization
-
-&#x20; ↓
-
+  ↓
 Audit
-
-&#x20; ↓
-
+  ↓
 Controlled Execution Boundary
-
 ```
 
 At any point, the workflow may stop safely.
@@ -59,63 +41,34 @@ The underlying trading methodology and private implementation remain proprietary
 A generic Sacbé decision begins when a new decision context is created.
 
 ```text
-
 Decision context
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Input collection
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Input validation
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Context interpretation
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Structured intermediate state
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Decision reasoning
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Deterministic validation
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Terminal system state
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Audit record
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Controlled execution boundary
-
 ```
 
 Every transition is treated as an explicit system boundary.
@@ -129,25 +82,15 @@ Each decision begins with a defined system object.
 Conceptually:
 
 ```json
-
 {
-
-&#x20; "decision_id": "UNIQUE_ID",
-
-&#x20; "created_at": "TIMESTAMP",
-
-&#x20; "workflow_status": "INITIALIZED",
-
-&#x20; "input_status": "PENDING",
-
-&#x20; "interpretation_status": "PENDING",
-
-&#x20; "validation_status": "PENDING",
-
-&#x20; "authorization_status": "PENDING"
-
+  "decision_id": "UNIQUE_ID",
+  "created_at": "TIMESTAMP",
+  "workflow_status": "INITIALIZED",
+  "input_status": "PENDING",
+  "interpretation_status": "PENDING",
+  "validation_status": "PENDING",
+  "authorization_status": "PENDING"
 }
-
 ```
 
 This example is illustrative only.
@@ -163,21 +106,13 @@ The architectural principle is that a decision exists as an explicit system stat
 The system gathers the information required for the current decision context.
 
 ```text
-
 Decision initialized
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Required inputs requested
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Inputs received
-
 ```
 
 At this point, the system does not assume that the information is valid or complete.
@@ -207,29 +142,17 @@ Validation may examine categories such as:
 Conceptually:
 
 ```text
-
 Inputs received
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Required information present?
-
-&#x20;     │
-
-&#x20;┌────┴────┐
-
-&#x20;│         │
-
+      │
+ ┌────┴────┐
+ │         │
 No        Yes
-
-&#x20;│         │
-
-&#x20;▼         ▼
-
+ │         │
+ ▼         ▼
 STOP     Continue
-
 ```
 
 If required information is missing, the system should not ask an AI model to invent it.
@@ -243,19 +166,12 @@ After validation, the input layer produces an explicit status.
 Generic examples might include:
 
 ```text
-
 VALID
-
 INCOMPLETE
-
 STALE
-
 CONFLICTING
-
 INVALID
-
 UNAVAILABLE
-
 ```
 
 These labels are illustrative.
@@ -271,21 +187,13 @@ The purpose of the status layer is to identify data problems before they become 
 Once the input state passes the required gates, an AI-assisted interpretation stage evaluates the structured context.
 
 ```text
-
 Validated structured inputs
-
-&#x20;          │
-
-&#x20;          ▼
-
-&#x20;    AI interpretation
-
-&#x20;          │
-
-&#x20;          ▼
-
+           │
+           ▼
+     AI interpretation
+           │
+           ▼
 Structured interpretation state
-
 ```
 
 This layer may help identify:
@@ -311,21 +219,13 @@ The interpretation stage produces structured output rather than unrestricted pro
 An abstract example:
 
 ```json
-
 {
-
-&#x20; "interpretation_status": "COMPLETE",
-
-&#x20; "context_state": "DEFINED",
-
-&#x20; "uncertainty_state": "DEFINED",
-
-&#x20; "conflict_detected": false,
-
-&#x20; "missing_context": \[]
-
+  "interpretation_status": "COMPLETE",
+  "context_state": "DEFINED",
+  "uncertainty_state": "DEFINED",
+  "conflict_detected": false,
+  "missing_context": \[]
 }
-
 ```
 
 This schema is illustrative only.
@@ -341,55 +241,30 @@ Structured output makes the handoff to downstream components machine-readable an
 Before the workflow continues, the AI-generated interpretation is itself validated.
 
 ```text
-
 AI interpretation
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Output parseable?
-
-&#x20;      │
-
-&#x20;      ├── No → Reject
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Reject
+       │
+       ▼
 Schema valid?
-
-&#x20;      │
-
-&#x20;      ├── No → Reject
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Reject
+       │
+       ▼
 Required fields present?
-
-&#x20;      │
-
-&#x20;      ├── No → Reject
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Reject
+       │
+       ▼
 State internally consistent?
-
-&#x20;      │
-
-&#x20;      ├── No → Re-evaluate / Stop
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ├── No → Re-evaluate / Stop
+       │
+       ▼
 Accepted intermediate state
-
 ```
 
 This prevents malformed or contradictory model output from contaminating later stages.
@@ -401,21 +276,13 @@ This prevents malformed or contradictory model output from contaminating later s
 The accepted intermediate state becomes the input to the next reasoning stage.
 
 ```text
-
 Accepted context state
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 AI-assisted decision reasoning
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Candidate decision state
-
 ```
 
 The model can reason about the structured context.
@@ -433,19 +300,12 @@ The reasoning layer produces a candidate system state rather than an executable 
 Conceptually:
 
 ```json
-
 {
-
-&#x20; "candidate_state": "DEFINED_STATE",
-
-&#x20; "reasoning_status": "COMPLETE",
-
-&#x20; "uncertainty": "DEFINED",
-
-&#x20; "validation_required": true
-
+  "candidate_state": "DEFINED_STATE",
+  "reasoning_status": "COMPLETE",
+  "uncertainty": "DEFINED",
+  "validation_required": true
 }
-
 ```
 
 The actual Sacbé candidate format is proprietary.
@@ -459,65 +319,35 @@ The important architectural principle is that reasoning precedes authorization.
 The candidate state enters a non-probabilistic validation layer.
 
 ```text
-
 Candidate state
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ▼
 Required invariants satisfied?
-
-&#x20;       │
-
-&#x20;       ├── No → Reject
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ├── No → Reject
+        │
+        ▼
 State transition allowed?
-
-&#x20;       │
-
-&#x20;       ├── No → Reject
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ├── No → Reject
+        │
+        ▼
 Required inputs still valid?
-
-&#x20;       │
-
-&#x20;       ├── No → Stop
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ├── No → Stop
+        │
+        ▼
 Hard constraints satisfied?
-
-&#x20;       │
-
-&#x20;       ├── No → No Action
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ├── No → No Action
+        │
+        ▼
 Authorization eligible?
-
-&#x20;       │
-
-&#x20;       ├── No → No Action
-
-&#x20;       │
-
-&#x20;       ▼
-
+        │
+        ├── No → No Action
+        │
+        ▼
 Authorized state
-
 ```
 
 The actual invariants, constraints, and authorization conditions used by Sacbé are not disclosed.
@@ -555,19 +385,12 @@ A controlled workflow can terminate in multiple legitimate states.
 A generic architecture might distinguish:
 
 ```text
-
 AUTHORIZED
-
 NO_ACTION
-
 INSUFFICIENT_DATA
-
 CONFLICT_UNRESOLVED
-
 INVALID_OUTPUT
-
 SYSTEM_FAILURE
-
 ```
 
 These labels are illustrative.
@@ -587,43 +410,24 @@ The workflow is not required to produce an affirmative decision simply because i
 Several paths intentionally terminate without authorization.
 
 ```text
-
 Missing information
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 Stale information
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 Malformed model output
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 Unresolved conflict
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 Failed deterministic validation
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 Required dependency unavailable
-
-&#x20;     ↓
-
+      ↓
 SAFE STOP
-
 ```
 
 A system that cannot establish permission should not manufacture it.
@@ -637,43 +441,24 @@ A system that cannot establish permission should not manufacture it.
 Conflicting information is represented explicitly.
 
 ```text
-
 Validated inputs
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Conflict detected?
-
-&#x20;     │
-
-&#x20;┌────┴────┐
-
-&#x20;│         │
-
+      │
+ ┌────┴────┐
+ │         │
 No        Yes
-
-&#x20;│         │
-
-&#x20;▼         ▼
-
+ │         │
+ ▼         ▼
 Continue   Controlled resolution
-
-&#x20;               │
-
-&#x20;          ┌────┴────┐
-
-&#x20;          │         │
-
-&#x20;       Resolved   Unresolved
-
-&#x20;          │         │
-
-&#x20;          ▼         ▼
-
-&#x20;       Continue   Safe Stop
-
+                │
+           ┌────┴────┐
+           │         │
+        Resolved   Unresolved
+           │         │
+           ▼         ▼
+        Continue   Safe Stop
 ```
 
 Sacbé's private conflict-resolution methodology is intentionally excluded.
@@ -685,37 +470,21 @@ Sacbé's private conflict-resolution methodology is intentionally excluded.
 Missing information is also treated as an explicit state.
 
 ```text
-
 Required-data check
-
-&#x20;       │
-
-&#x20;  ┌────┴────┐
-
-&#x20;  │         │
-
+        │
+   ┌────┴────┐
+   │         │
 Complete   Missing
-
-&#x20;  │         │
-
-&#x20;  ▼         ▼
-
+   │         │
+   ▼         ▼
 Continue   Can information be recovered?
-
-&#x20;               │
-
-&#x20;          ┌────┴────┐
-
-&#x20;          │         │
-
-&#x20;         Yes       No
-
-&#x20;          │         │
-
-&#x20;          ▼         ▼
-
-&#x20;     Revalidate   Stop
-
+                │
+           ┌────┴────┐
+           │         │
+          Yes       No
+           │         │
+           ▼         ▼
+      Revalidate   Stop
 ```
 
 AI reasoning is not used as a substitute for missing authoritative information.
@@ -741,43 +510,24 @@ Examples include:
 A generic flow:
 
 ```text
-
 Model invocation
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Valid response?
-
-&#x20;     │
-
-&#x20;┌────┴────┐
-
-&#x20;│         │
-
+      │
+ ┌────┴────┐
+ │         │
 Yes       No
-
-&#x20;│         │
-
-&#x20;▼         ▼
-
+ │         │
+ ▼         ▼
 Continue   Controlled retry policy
-
-&#x20;               │
-
-&#x20;          ┌────┴────┐
-
-&#x20;          │         │
-
-&#x20;      Recovered   Failed
-
-&#x20;          │         │
-
-&#x20;          ▼         ▼
-
-&#x20;       Continue   Safe Stop
-
+                │
+           ┌────┴────┐
+           │         │
+       Recovered   Failed
+           │         │
+           ▼         ▼
+        Continue   Safe Stop
 ```
 
 A dependency failure does not create authorization.
@@ -801,35 +551,20 @@ The workflow may allow controlled re-evaluation when:
 Conceptually:
 
 ```text
-
 Failure
-
-&#x20;  │
-
-&#x20;  ▼
-
+   │
+   ▼
 Recoverable?
-
-&#x20;  │
-
+   │
 ┌──┴──┐
-
 │     │
-
 No   Yes
-
 │     │
-
 ▼     ▼
-
 Stop  Controlled retry
-
-&#x20;         │
-
-&#x20;         ▼
-
-&#x20;     Validate again
-
+          │
+          ▼
+      Validate again
 ```
 
 Retries should remain bounded and observable.
@@ -841,17 +576,11 @@ Retries should remain bounded and observable.
 Authorization is a separate step from reasoning.
 
 ```text
-
 AI proposes:
-
 "Candidate state X"
-
-&#x20;       ≠
-
+        ≠
 System determines:
-
 "State X is authorized"
-
 ```
 
 The second statement requires deterministic validation.
@@ -869,43 +598,28 @@ A terminal system state should be recorded before crossing the execution boundar
 Conceptually:
 
 ```text
-
 Authorized / terminal state
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Create audit record
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Persist system state
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Execution boundary
-
 ```
 
 This allows the system to distinguish between:
 
 ```text
-
 Decision authorized
-
 ```
 
 and:
 
 ```text
-
 Decision externally completed
-
 ```
 
 Those are separate events.
@@ -919,19 +633,12 @@ External execution can have its own explicit lifecycle.
 A generic architecture might distinguish:
 
 ```text
-
 NOT_REQUESTED
-
 PENDING
-
 SUBMITTED
-
 CONFIRMED
-
 REJECTED
-
 UNKNOWN
-
 ```
 
 These states are illustrative only.
@@ -945,29 +652,17 @@ The important principle is that successful execution should not be reported unle
 One important failure mode occurs when an action is submitted but its outcome cannot be confirmed.
 
 ```text
-
 External request
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 Confirmation received?
-
-&#x20;      │
-
-&#x20; ┌────┴────┐
-
-&#x20; │         │
-
-&#x20;Yes       No
-
-&#x20; │         │
-
-&#x20; ▼         ▼
-
+       │
+  ┌────┴────┐
+  │         │
+ Yes       No
+  │         │
+  ▼         ▼
 Confirm    UNKNOWN STATE
-
 ```
 
 An unknown external state should remain unknown until resolved.
@@ -983,39 +678,22 @@ Consequential workflows should account for repeated requests caused by retries, 
 Conceptually:
 
 ```text
-
 Action request
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Unique request identifier
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Already processed?
-
-&#x20;     │
-
-&#x20;┌────┴────┐
-
-&#x20;│         │
-
+      │
+ ┌────┴────┐
+ │         │
 Yes       No
-
-&#x20;│         │
-
-&#x20;▼         ▼
-
+ │         │
+ ▼         ▼
 Return    Process once
-
 existing
-
 state
-
 ```
 
 This is a general systems pattern.
@@ -1029,43 +707,24 @@ The private Sacbé execution implementation is not documented.
 Human involvement can exist as an explicit workflow state.
 
 ```text
-
 Decision workflow
-
-&#x20;      │
-
-&#x20;      ▼
-
+       │
+       ▼
 System can resolve safely?
-
-&#x20;      │
-
-&#x20; ┌────┴────┐
-
-&#x20; │         │
-
-&#x20;Yes       No
-
-&#x20; │         │
-
-&#x20; ▼         ▼
-
+       │
+  ┌────┴────┐
+  │         │
+ Yes       No
+  │         │
+  ▼         ▼
 Continue   Human review appropriate?
-
-&#x20;               │
-
-&#x20;          ┌────┴────┐
-
-&#x20;          │         │
-
-&#x20;         Yes       No
-
-&#x20;          │         │
-
-&#x20;          ▼         ▼
-
-&#x20;       Review      Stop
-
+                │
+           ┌────┴────┐
+           │         │
+          Yes       No
+           │         │
+           ▼         ▼
+        Review      Stop
 ```
 
 Human review should not function as a bypass around deterministic controls.
@@ -1079,17 +738,13 @@ It is another controlled system path.
 A human-review state means:
 
 ```text
-
 "This case requires additional review."
-
 ```
 
 It does not automatically mean:
 
 ```text
-
 "The requested action is approved."
-
 ```
 
 Escalation and authorization are separate concepts.
@@ -1101,27 +756,16 @@ Escalation and authorization are separate concepts.
 Because inputs, intermediate states, validation results, and outputs are structured, historical cases can be replayed.
 
 ```text
-
 Historical decision record
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Reconstruct input state
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Run candidate system
-
-&#x20;         │
-
-&#x20;         ▼
-
+          │
+          ▼
 Compare behavior
-
 ```
 
 This supports:
@@ -1163,41 +807,23 @@ Examples include changes to:
 A controlled change process can look like:
 
 ```text
-
 Proposed change
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Run evaluation suite
-
-&#x20;     │
-
-&#x20;     ▼
-
+      │
+      ▼
 Compare invariants
-
-&#x20;     │
-
-&#x20; ┌───┴────┐
-
-&#x20; │        │
-
+      │
+  ┌───┴────┐
+  │        │
 Pass      Fail
-
-&#x20; │        │
-
-&#x20; ▼        ▼
-
+  │        │
+  ▼        ▼
 Review   Investigate
-
-&#x20; │
-
-&#x20; ▼
-
+  │
+  ▼
 Controlled release
-
 ```
 
 ---
@@ -1207,53 +833,29 @@ Controlled release
 A complete generic decision cycle can be represented as:
 
 ```text
-
 1\. Create decision context
-
-&#x20;       ↓
-
+        ↓
 2\. Collect required information
-
-&#x20;       ↓
-
+        ↓
 3\. Normalize and validate
-
-&#x20;       ↓
-
+        ↓
 4\. Build structured input state
-
-&#x20;       ↓
-
+        ↓
 5\. AI interprets context
-
-&#x20;       ↓
-
+        ↓
 6\. Validate intermediate output
-
-&#x20;       ↓
-
+        ↓
 7\. AI proposes candidate state
-
-&#x20;       ↓
-
+        ↓
 8\. Deterministic controls validate candidate
-
-&#x20;       ↓
-
+        ↓
 9\. Produce terminal state
-
-&#x20;       ↓
-
+        ↓
 10\. Persist audit record
-
-&#x20;       ↓
-
+        ↓
 11\. Cross controlled execution boundary
-
-&#x20;       ↓
-
+        ↓
 12\. Confirm external outcome
-
 ```
 
 Every transition is an opportunity to detect failure rather than silently propagate it.
@@ -1265,21 +867,13 @@ Every transition is an opportunity to detect failure rather than silently propag
 The architecture is designed around invariants such as:
 
 ```text
-
 Missing required information cannot produce authorization.
-
 Malformed model output cannot produce authorization.
-
 A model cannot bypass deterministic constraints.
-
 An unresolved conflict cannot silently disappear.
-
 An execution attempt is not equivalent to execution success.
-
 Unknown external state cannot be reported as confirmed.
-
 Every consequential state transition should remain auditable.
-
 ```
 
 These are architecture-level invariants.
@@ -1307,17 +901,13 @@ At the architecture level, AI is not treated as authoritative for:
 This creates a clear separation between:
 
 ```text
-
 Reasoning capability
-
 ```
 
 and:
 
 ```text
-
 System authority
-
 ```
 
 ---
