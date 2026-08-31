@@ -1,0 +1,30 @@
+# Environment / secrets
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+credentials.*
+
+# Local databases / state
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / temporary files
+*.log
+*.tmp
+*.temp
